@@ -1,0 +1,31 @@
+# WordPress local configuration & environment files
+wp-config.php
+.htaccess
+
+# Logs & debug files
+error_log
+*.log
+wp-content/debug.log
+
+# WordPress runtime, cache, uploads & backup directories
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/imunify-security/
+wp-content/jetpack-waf/
+
+# Database exports
+*.sql
+*.sql.gz
+*.sql.zip
+
+# Dependencies & build artifacts
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

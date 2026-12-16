@@ -1,0 +1,566 @@
+{
+    "title": "Evoro Footer",
+    "type": "elementor_library",
+    "template_type": "section",
+    "_elementor_data": [
+        {
+            "id": "41f46b2",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-footer",
+                "background_background": "classic",
+                "background_color": "#1B2236",
+                "padding": {
+                    "unit": "px",
+                    "top": "64",
+                    "right": "16",
+                    "bottom": "32",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "9a28a4a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 34,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "f0f3b7a",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "http://localhost/evoro/wp-content/uploads/2026/11/evoro-logo.webp",
+                                    "id": 10077,
+                                    "source": "library"
+                                },
+                                "image_size": "full",
+                                "align": "left",
+                                "width": {
+                                    "unit": "px",
+                                    "size": 150
+                                },
+                                "link_to": "custom",
+                                "link": {
+                                    "url": "http://localhost/evoro/"
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "7a05e6c",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Modern Sri Lankan fashion: easy fits, island colours and fabrics that breathe. Style without limits.</p>",
+                                "text_color": "#FCF3E7",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "typography_font_weight": "400"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "acb2d5d",
+                            "elType": "widget",
+                            "settings": {
+                                "social_icon_list": [
+                                    {
+                                        "_id": "49c146b",
+                                        "social_icon": {
+                                            "value": "fab fa-facebook-f",
+                                            "library": "fa-brands"
+                                        },
+                                        "link": {
+                                            "url": "#",
+                                            "is_external": "on"
+                                        }
+                                    },
+                                    {
+                                        "_id": "5adbd74",
+                                        "social_icon": {
+                                            "value": "fab fa-instagram",
+                                            "library": "fa-brands"
+                                        },
+                                        "link": {
+                                            "url": "#",
+                                            "is_external": "on"
+                                        }
+                                    },
+                                    {
+                                        "_id": "092ab39",
+                                        "social_icon": {
+                                            "value": "fab fa-tiktok",
+                                            "library": "fa-brands"
+                                        },
+                                        "link": {
+                                            "url": "#",
+                                            "is_external": "on"
+                                        }
+                                    },
+                                    {
+                                        "_id": "d049df6",
+                                        "social_icon": {
+                                            "value": "fab fa-whatsapp",
+                                            "library": "fa-brands"
+                                        },
+                                        "link": {
+                                            "url": "#",
+                                            "is_external": "on"
+                                        }
+                                    }
+                                ],
+                                "icon_color": "custom",
+                                "icon_primary_color": "rgba(252,243,231,0.08)",
+                                "icon_secondary_color": "#FCF3E7",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 15
+                                },
+                                "align": "left",
+                                "_css_classes": "evoro-footer-social"
+                            },
+                            "elements": [],
+                            "widgetType": "social-icons"
+                        }
+                    ]
+                },
+                {
+                    "id": "b40e4c4",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 22,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b39d2e1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Shop",
+                                "header_size": "p",
+                                "align": "left",
+                                "title_color": "#F3AD4A",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                },
+                                "typography_font_weight": "500",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 2
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5da11ef",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "_id": "cff4d8d",
+                                        "text": "New Arrivals",
+                                        "link": {
+                                            "url": "http://localhost/evoro/shop/?evoro_new=1&orderby=date"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "7c12c5f",
+                                        "text": "Women",
+                                        "link": {
+                                            "url": "http://localhost/evoro/product-category/women/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "ceb749f",
+                                        "text": "Men",
+                                        "link": {
+                                            "url": "http://localhost/evoro/product-category/men/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "04bd66c",
+                                        "text": "Unisex",
+                                        "link": {
+                                            "url": "http://localhost/evoro/product-category/unisex/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "9c6988e",
+                                        "text": "Offers",
+                                        "link": {
+                                            "url": "http://localhost/evoro/offers/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    }
+                                ],
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "text_color": "#FCF3E7",
+                                "text_color_hover": "#F3AD4A",
+                                "icon_typography_typography": "custom",
+                                "icon_typography_font_family": "Montserrat",
+                                "icon_typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "icon_typography_font_weight": "400"
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ]
+                },
+                {
+                    "id": "c6d8e6f",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 22,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "672be67",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Customer care",
+                                "header_size": "p",
+                                "align": "left",
+                                "title_color": "#F3AD4A",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                },
+                                "typography_font_weight": "500",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 2
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "98f917d",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "_id": "5661860",
+                                        "text": "Delivery",
+                                        "link": {
+                                            "url": "http://localhost/evoro/faq/#delivery"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "1215e2b",
+                                        "text": "Returns",
+                                        "link": {
+                                            "url": "http://localhost/evoro/faq/#returns"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "9da1278",
+                                        "text": "Size guide",
+                                        "link": {
+                                            "url": "http://localhost/evoro/faq/#size-guide"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "ddba37e",
+                                        "text": "Order tracking",
+                                        "link": {
+                                            "url": "http://localhost/evoro/order-tracking/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "eb4a07f",
+                                        "text": "FAQ",
+                                        "link": {
+                                            "url": "http://localhost/evoro/faq/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    }
+                                ],
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "text_color": "#FCF3E7",
+                                "text_color_hover": "#F3AD4A",
+                                "icon_typography_typography": "custom",
+                                "icon_typography_font_family": "Montserrat",
+                                "icon_typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "icon_typography_font_weight": "400"
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ]
+                },
+                {
+                    "id": "99c5d17",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 22,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "8f558e3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Contact",
+                                "header_size": "p",
+                                "align": "left",
+                                "title_color": "#F3AD4A",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                },
+                                "typography_font_weight": "500",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 2
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e378931",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "_id": "e844c84",
+                                        "text": "No. 76/6, Jayamawatha, Maps, Piliyandala",
+                                        "link": {
+                                            "url": "https://www.google.com/maps/search/?api=1&query=No.%2076%2F6%2C%20Jayamawatha%2C%20Maps%2C%20Piliyandala%2C%20Sri%20Lanka"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "e6bedad",
+                                        "text": "Office: 076 864 5760",
+                                        "link": {
+                                            "url": "tel:+94768645760"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "a7c38ea",
+                                        "text": "Mobile: 076 864 5760",
+                                        "link": {
+                                            "url": "tel:+94768645760"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "12b7f1d",
+                                        "text": "WhatsApp: 076 864 5760",
+                                        "link": {
+                                            "url": "https://wa.me/94768645760"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "1459295",
+                                        "text": "Email: info@evoro.lk",
+                                        "link": {
+                                            "url": "mailto:info@evoro.lk"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    },
+                                    {
+                                        "_id": "49e427a",
+                                        "text": "Contact form",
+                                        "link": {
+                                            "url": "http://localhost/evoro/contact/"
+                                        },
+                                        "selected_icon": {
+                                            "value": "",
+                                            "library": ""
+                                        }
+                                    }
+                                ],
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "text_color": "#FCF3E7",
+                                "text_color_hover": "#F3AD4A",
+                                "icon_typography_typography": "custom",
+                                "icon_typography_font_family": "Montserrat",
+                                "icon_typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "icon_typography_font_weight": "400"
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c0cf9a9",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-footer evoro-footer-bottom",
+                "background_background": "classic",
+                "background_color": "#1B2236",
+                "padding": {
+                    "unit": "px",
+                    "top": "18",
+                    "right": "16",
+                    "bottom": "28",
+                    "left": "16",
+                    "isLinked": false
+                },
+                "border_border": "solid",
+                "border_width": {
+                    "unit": "px",
+                    "top": "1",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "border_color": "rgba(252,243,231,0.12)"
+            },
+            "elements": [
+                {
+                    "id": "ddd2ff0",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null,
+                        "content_position": "center"
+                    },
+                    "elements": [
+                        {
+                            "id": "d7f76dd",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>© 2026 Evoro Clothing. All rights reserved.</p>",
+                                "text_color": "#FCF3E7",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 12
+                                },
+                                "typography_font_weight": "400"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ]
+                },
+                {
+                    "id": "7d90a35",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null,
+                        "content_position": "center"
+                    },
+                    "elements": [
+                        {
+                            "id": "ec790d7",
+                            "elType": "widget",
+                            "settings": {
+                                "html": "<div class=\"evoro-pay-logos\"><img class=\"evoro-pay-logo\" src=\"http://localhost/evoro/wp-content/themes/goldsmith-child/assets/img/payments/koko.png\" alt=\"Koko\" width=\"60\" height=\"36\" loading=\"lazy\"><img class=\"evoro-pay-logo\" src=\"http://localhost/evoro/wp-content/themes/goldsmith-child/assets/img/payments/mintpay.png\" alt=\"Mintpay\" width=\"60\" height=\"36\" loading=\"lazy\"><img class=\"evoro-pay-logo\" src=\"http://localhost/evoro/wp-content/themes/goldsmith-child/assets/img/payments/payhere.png\" alt=\"PayHere\" width=\"60\" height=\"36\" loading=\"lazy\"><img class=\"evoro-pay-logo\" src=\"http://localhost/evoro/wp-content/themes/goldsmith-child/assets/img/payments/visa.png\" alt=\"Visa\" width=\"60\" height=\"36\" loading=\"lazy\"><img class=\"evoro-pay-logo\" src=\"http://localhost/evoro/wp-content/themes/goldsmith-child/assets/img/payments/mastercard.png\" alt=\"Mastercard\" width=\"60\" height=\"36\" loading=\"lazy\"></div>"
+                            },
+                            "elements": [],
+                            "widgetType": "html"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "_elementor_page_settings": {}
+}

@@ -1,0 +1,3782 @@
+/*
+ * Evoro Clothing — brand layer on top of Goldsmith.
+ * Palette is sampled from sources/hero banner-main.jpeg and sources/logo.webp.
+ * Rules: amber only marks actions and offers; never white text on amber; no red for sale prices.
+ */
+
+/* ---------- Fonts (self-hosted, variable, latin) ---------- */
+@font-face {
+	font-family: 'Montserrat';
+	src: url('../fonts/montserrat.woff2') format('woff2');
+	font-weight: 400 800; /* variable file: bold titles use 700 */
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Cormorant Garamond';
+	src: url('../fonts/cormorant-garamond.woff2') format('woff2');
+	font-weight: 500 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Cormorant Garamond';
+	src: url('../fonts/cormorant-garamond-italic.woff2') format('woff2');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+	--evoro-navy: #1B2236;
+	--evoro-slate: #3C425A;
+	--evoro-amber: #F3AD4A;
+	--evoro-gold: #DD9F4E;
+	--evoro-ivory: #FCF3E7;
+	--evoro-linen: #EFE4D6;
+	--evoro-clay: #A78366;
+	--evoro-white: #FFFFFF;
+	--evoro-amber-ink: #C9862F; /* amber dark enough to read on white (header Offers link) */
+	--evoro-ink: #000000; /* text: black (navy stays for fills and badges) */
+	--evoro-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	--evoro-font-sans: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+	--evoro-gutter: 24px; /* the site's left and right margin: 24px phones, 48px tablets, 80px desktop (below) */
+
+	/* Goldsmith's own variables, remapped: primary → amber, dark → navy, light → white, gray → linen. */
+	--goldsmith-font: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+	--goldsmith-font-heading: 'Cormorant Garamond', Georgia, serif;
+	/* A Goldsmith stylesheet uses body { font-family: var(--font-primary) } but never defines it. */
+	--font-primary: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+	--goldsmith-primary: #F3AD4A;
+	--goldsmith-primary-rgb: 243, 173, 74;
+	--goldsmith-base: #DD9F4E;
+	--goldsmith-dark: #1B2236;
+	--goldsmith-dark-rgb: 27, 34, 54;
+	--goldsmith-dark-soft: #3C425A;
+	--goldsmith-dark-border: #3C425A;
+	--goldsmith-light: #FFFFFF;
+	--goldsmith-gray: #EFE4D6;
+	--goldsmith-gray-dark: #A78366;
+	--goldsmith-gray-soft: #FCF3E7;
+	--goldsmith-gray-softer: #FCF3E7;
+	--goldsmith-bg-soft: #FCF3E7;
+	--goldsmith-border: #EFE4D6;
+	--goldsmith-red: #1B2236; /* sale prices stay navy, not red */
+}
+
+@media (min-width: 768px) { :root { --evoro-gutter: 48px; } }
+@media (min-width: 1281px) { :root { --evoro-gutter: 80px; } }
+
+/* ---------- Page margins: every page's content starts --evoro-gutter in from the window edges ---------- */
+/* Theme pages (shop, categories, product, cart, checkout, offers, plain pages): Goldsmith's Bootstrap .container
+   (its row's -12px and the column's 12px cancel out, so the content edge is the gutter) */
+.container {
+	padding-left: var(--evoro-gutter);
+	padding-right: var(--evoro-gutter);
+}
+/* Elementor pages (home, about, contact, FAQ) and the footer: top sections; the columns add their own 10px.
+   The homepage hero stays edge to edge. */
+.elementor[data-elementor-type="wp-page"] > .elementor-section.elementor-top-section:not(.evoro-home-1-hero),
+.goldsmith-elementor-footer .elementor > .elementor-section.elementor-top-section {
+	padding-left: calc(var(--evoro-gutter) - 10px) !important;
+	padding-right: calc(var(--evoro-gutter) - 10px) !important;
+}
+
+/* ---------- Base typography ---------- */
+body {
+	font-family: var(--evoro-font-sans);
+	color: var(--evoro-ink);
+	font-weight: 500;
+}
+h1, h2, h3, h4,
+.evoro-serif,
+.goldsmith-section-heading,
+.elementor-heading-title,
+.single-product .product_title,
+.woocommerce-products-header__title {
+	font-family: var(--evoro-font-serif);
+	font-weight: 600;
+	color: var(--evoro-ink);
+	letter-spacing: 0;
+}
+h5, h6 {
+	font-family: var(--evoro-font-sans);
+	color: var(--evoro-ink);
+}
+em.evoro-accent,
+.evoro-accent {
+	font-family: var(--evoro-font-serif);
+	font-style: italic;
+	color: var(--evoro-gold);
+}
+
+/* ---------- Type scale (Bayleee-style, header v2 spec; Montserrat runs wide, so a touch smaller) ---------- */
+body,
+body[class] { /* beats the Elementor kit's .elementor-kit-N rule on <body> */
+	font-size: 14px;
+	line-height: 1.6;
+}
+.goldsmith-product-name,
+.goldsmith-product-name a {
+	font-family: var(--evoro-font-sans);
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.45;
+	color: var(--evoro-ink) !important;
+}
+.goldsmith-price,
+.goldsmith-price .amount,
+.goldsmith-price .woocommerce-Price-amount {
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+/* The product page's own price stays prominent */
+.single-product .goldsmith-product-summary .goldsmith-price,
+.single-product .goldsmith-product-summary .goldsmith-price .amount,
+.single-product .goldsmith-product-summary .goldsmith-price .woocommerce-Price-amount,
+.single-product .summary .goldsmith-price,
+.single-product .summary .goldsmith-price .woocommerce-Price-amount {
+	font-size: 22px !important;
+	line-height: 1.3;
+}
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce .single_add_to_cart_button,
+.woocommerce #place_order,
+.woocommerce .checkout-button {
+	font-size: 13px !important;
+}
+footer a,
+.goldsmith-elementor-footer a {
+	font-size: 14px;
+}
+
+/* Menus, buttons and small labels: uppercase sans with tracking */
+.goldsmith-header-top-menu-area > ul > li > a,
+.goldsmith-main-menu > li > a,
+.button, button, input[type="submit"],
+.goldsmith-btn,
+.evoro-btn,
+.evoro-label {
+	font-family: var(--evoro-font-sans);
+	text-transform: uppercase;
+	letter-spacing: .1em;
+}
+
+/* ---------- Buttons: amber pill with navy text (never white on amber) ---------- */
+.evoro-btn,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce .single_add_to_cart_button,
+.woocommerce #place_order,
+.woocommerce .checkout-button {
+	background-color: var(--evoro-amber) !important;
+	color: var(--evoro-ink) !important;
+	border: 0 !important;
+	border-radius: 999px;
+	font-weight: 600;
+	padding: .85em 1.8em;
+	transition: background-color .2s ease;
+}
+.evoro-btn:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce .single_add_to_cart_button:hover,
+.woocommerce #place_order:hover,
+.woocommerce .checkout-button:hover {
+	background-color: var(--evoro-gold) !important;
+	color: var(--evoro-ink) !important;
+}
+.evoro-btn--navy {
+	background-color: var(--evoro-ink) !important;
+	color: var(--evoro-ivory) !important;
+}
+.evoro-btn--navy:hover {
+	background-color: var(--evoro-slate) !important;
+	color: var(--evoro-ivory) !important;
+}
+.evoro-btn {
+	display: inline-block;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+/* ---------- Navy band (offer bands, footer-like strips) ---------- */
+.evoro-band {
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+	padding: 28px 24px;
+}
+.evoro-band h2, .evoro-band h3, .evoro-band h4,
+.evoro-band .elementor-heading-title {
+	color: var(--evoro-ivory);
+}
+.evoro-band .evoro-amber,
+.evoro-amber {
+	color: var(--evoro-amber);
+}
+
+/* ---------- Prices: navy sans, old price muted (no red) ---------- */
+.price, .price .woocommerce-Price-amount, .woocommerce-Price-amount {
+	font-family: var(--evoro-font-sans);
+	text-transform: none;
+	color: var(--evoro-ink);
+	font-weight: 700;
+	letter-spacing: 0;
+}
+.price del, .price del .woocommerce-Price-amount {
+	color: var(--evoro-slate);
+	opacity: .55;
+	font-weight: 400;
+}
+.price ins {
+	text-decoration: none;
+}
+
+/* ---------- Links ---------- */
+a {
+	color: var(--evoro-ink);
+}
+a:hover {
+	color: var(--evoro-gold);
+}
+
+/* ---------- Product badge: one per card (top-right on Evoro cards, see "Product cards") ---------- */
+.goldsmith-label.evoro-badge {
+	display: inline-block;
+	height: auto;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-family: var(--evoro-font-sans);
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	line-height: 1;
+	text-transform: uppercase;
+	padding: 5px 8px;
+	border-radius: 2px;
+	background: var(--evoro-amber);
+	color: var(--evoro-ink);
+}
+.goldsmith-label.evoro-badge.evoro-badge--new {
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+}
+
+/* ---------- Instalment line ---------- */
+.evoro-instalment {
+	font-family: var(--evoro-font-sans);
+	font-size: 15px;
+	line-height: 1.4;
+	color: var(--evoro-ink);
+	margin-top: 2px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+/* One line per provider (Mintpay with its cashback, then Koko) */
+.evoro-instalment__row { display: block; }
+.evoro-instalment__row + .evoro-instalment__row { margin-top: 4px; }
+.evoro-instalment__cashback { font-weight: 700; }
+.evoro-instalment__with { white-space: nowrap; } /* the logo never sits alone on a line */
+.evoro-instalment .woocommerce-Price-amount {
+	font-weight: 600;
+	color: inherit;
+}
+/* The providers' logos in place of their names: 14px on cards, 18px on the product page (beats img { height: auto }) */
+.evoro-instalment img.evoro-instalment__logo {
+	display: inline-block;
+	height: 14px !important;
+	width: auto !important;
+	max-width: none;
+	vertical-align: middle;
+	margin: -2px 0 0;
+}
+.single-product .summary .evoro-instalment img.evoro-instalment__logo,
+.single-product .goldsmith-product-summary .evoro-instalment img.evoro-instalment__logo {
+	height: 18px !important;
+}
+/* Goldsmith puts the loop price and rating in one flex row; the instalment line takes its own row. */
+.goldsmith-inline-two-block {
+	flex-wrap: wrap;
+}
+.goldsmith-inline-two-block .evoro-instalment {
+	flex: 0 0 100%;
+	order: 3;
+}
+.single-product .summary .evoro-instalment,
+.single-product .goldsmith-product-summary .evoro-instalment {
+	font-size: 15px;
+	margin: 4px 0 18px;
+}
+/* Phones: two cards per row, so the card line steps down to stay on one line */
+@media (max-width: 767px) {
+	.evoro-instalment { font-size: 13px; }
+}
+
+/* ---------- Product cards (inc/product-card.php; spec 2026-11-21-evoro-product-cards-design.md) ---------- */
+/* Photo 3:4 with the heart top-left and the badge top-right, then a white bordered panel. */
+.goldsmith-loop-product:has(> .evoro-card) {
+	display: flex;
+	flex-direction: column;
+}
+/* Carousels: slides stretch to the tallest card so a row lines up */
+.goldsmith-swiper-wrapper .swiper-slide:has(.evoro-card) {
+	display: flex;
+	flex-direction: column;
+	height: auto;
+}
+.goldsmith-swiper-wrapper .swiper-slide > .goldsmith-loop-product:has(> .evoro-card) {
+	flex: 1 1 auto;
+}
+.goldsmith-loop-product .evoro-card {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	height: 100%;
+	background: var(--evoro-white);
+	border: 1px solid var(--evoro-linen);
+	transition: border-color .2s ease;
+}
+@media (hover: hover) {
+	.goldsmith-loop-product .evoro-card:hover { border-color: var(--evoro-amber-ink); }
+}
+/* Keyboard focus shows on the whole card (the name's 2-line clamp would clip a ring on the link) */
+.goldsmith-loop-product .evoro-card:has(:focus-visible) {
+	border-color: var(--evoro-amber-ink);
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+.evoro-card .goldsmith-product-name a:focus { outline: none; }
+.goldsmith-loop-product .evoro-card .goldsmith-wishlist-btn:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+/* The name link stretches over the whole card, so a tap anywhere opens the product (heart and badge sit above) */
+.evoro-card .goldsmith-product-name a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.goldsmith-loop-product .evoro-card .evoro-card__media {
+	position: relative;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	margin: 0;
+	background: var(--evoro-linen);
+}
+.evoro-card .evoro-card__link,
+.evoro-card .evoro-card__media img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+}
+.evoro-card .evoro-card__media img {
+	object-fit: cover;
+	object-position: center top;
+}
+/* Hover photos (product-card.js): stacked over the main photo, faded in one at a time */
+.evoro-card .evoro-card__link { position: relative; }
+.evoro-card .evoro-card__media img.evoro-card__alt {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity .6s ease;
+	pointer-events: none;
+}
+.evoro-card .evoro-card__media img.evoro-card__alt.is-shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+	.evoro-card .evoro-card__media img.evoro-card__alt { transition: none; }
+}
+/* Size bar (evoro_card_sizes_html): waits below the photo's bottom edge (clipped by the media box) and slides up
+   on hover or keyboard focus; above the card-wide name link so the sizes can be clicked. Not on touch screens. */
+.evoro-card .evoro-card__sizes {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+	padding: 12px 14px;
+	background: rgba(244, 241, 236, .96);
+	transform: translateY(101%);
+	transition: transform .3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+	.evoro-card:hover .evoro-card__sizes { transform: none; }
+}
+.evoro-card:focus-within .evoro-card__sizes { transform: none; }
+@media (hover: none) {
+	.evoro-card .evoro-card__sizes { display: none; }
+}
+.evoro-card .evoro-card__size-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.evoro-card .evoro-card__size-list li { margin: 0; padding: 0; }
+.evoro-card .evoro-card__size {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	padding: 0 4px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 4px;
+	background: var(--evoro-white);
+	font-family: var(--evoro-font-sans);
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	text-decoration: none;
+	color: var(--evoro-ink);
+	transition: border-color .2s ease;
+}
+.evoro-card a.evoro-card__size:hover,
+.evoro-card a.evoro-card__size:focus-visible {
+	border-color: var(--evoro-ink);
+	color: var(--evoro-ink);
+	outline: none;
+}
+.evoro-card .evoro-card__size.is-soldout {
+	opacity: .4;
+	text-decoration: line-through;
+	cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-card .evoro-card__sizes { transition: none; }
+}
+.evoro-card .evoro-card__media .goldsmith-out-of-stock {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	opacity: 1;
+}
+
+/* Heart: small white circle, top-left */
+.goldsmith-loop-product .evoro-card .goldsmith-wishlist-btn {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	right: auto;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--evoro-white);
+	color: var(--evoro-ink);
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+.goldsmith-loop-product .evoro-card .goldsmith-wishlist-btn .goldsmith-svg-icon {
+	width: 15px;
+	height: 15px;
+}
+.evoro-card .goldsmith-wishlist-btn .goldsmith-product-hint { display: none; }
+
+/* Badge: top-right */
+.goldsmith-loop-product .evoro-card .goldsmith-product-labels {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	left: auto;
+	z-index: 2;
+	max-width: calc(100% - 60px); /* clear of the heart */
+	display: flex;
+	justify-content: flex-end;
+}
+.evoro-card .goldsmith-label.evoro-badge {
+	font-size: 10px;
+	padding: 6px 9px;
+}
+
+/* Panel */
+.goldsmith-loop-product .evoro-card .evoro-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 14px 16px 18px;
+	background: var(--evoro-white);
+	text-align: left;
+}
+.evoro-card .goldsmith-product-name,
+.evoro-card .goldsmith-product-name a {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	line-height: 1.5;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--evoro-ink) !important;
+}
+/* Goldsmith adds a 50px top margin on phones (room for its cart bar) */
+.goldsmith-loop-product .evoro-card .goldsmith-product-name { margin: 0; }
+.evoro-card .goldsmith-product-name {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+.evoro-card .goldsmith-price,
+.evoro-card .goldsmith-price .amount,
+.evoro-card .goldsmith-price .woocommerce-Price-amount {
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	color: var(--evoro-ink);
+}
+/* Goldsmith prints the old price as span.del and the new one as span.ins */
+.evoro-card .goldsmith-price .del,
+.evoro-card .goldsmith-price .del .amount,
+.evoro-card .goldsmith-price .del .woocommerce-Price-amount {
+	font-weight: 400 !important;
+	color: var(--evoro-slate);
+}
+.evoro-card .goldsmith-price .del { margin-right: 6px; text-decoration: line-through; }
+.evoro-card .goldsmith-price .ins { text-decoration: none; }
+.evoro-card .evoro-instalment {
+	margin: 0;
+	font-size: 13px;
+	color: var(--evoro-ink);
+}
+
+/* Colour dots */
+.evoro-card__colours {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 4px;
+}
+.evoro-card__colour {
+	display: block;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--evoro-colour);
+	box-shadow: 0 0 0 1px rgba(60, 66, 90, .25);
+}
+.evoro-card__colour-more {
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--evoro-ink);
+}
+
+@media (max-width: 767px) {
+	.goldsmith-loop-product .evoro-card .evoro-card__body { padding: 10px 10px 12px; gap: 4px; }
+	.evoro-card .goldsmith-product-name,
+	.evoro-card .goldsmith-product-name a { font-size: 12px !important; }
+	.goldsmith-loop-product .evoro-card .goldsmith-wishlist-btn { top: 8px; left: 8px; width: 28px; height: 28px; }
+	.evoro-card .evoro-instalment { font-size: 12px; line-height: 1.45; }
+	.evoro-card .evoro-instalment img.evoro-instalment__logo { height: 12px !important; }
+	.goldsmith-loop-product .evoro-card .goldsmith-product-labels { top: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.goldsmith-loop-product .evoro-card { transition: none; }
+}
+/* Full-width card grids (Offers page, each offer's "Shop the offer"): 5 per row on wide desktops, like the
+   homepage carousels (product-card.js) and the shop. Whatever row-cols classes the grid carries (shop-page.php
+   sets them for every product grid). */
+@media (min-width: 1281px) {
+	.evoro-offers .goldsmith-products.row > *,
+	.evoro-offer__products .goldsmith-products.row > * {
+		flex: 0 0 20%;
+		max-width: 20%;
+	}
+}
+
+/* ---------- Product-page offer box ---------- */
+.evoro-offer-box {
+	background: var(--evoro-linen);
+	border-left: 3px solid var(--evoro-amber);
+	color: var(--evoro-ink);
+	padding: 12px 14px;
+	margin: 0 0 18px;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	line-height: 1.5;
+}
+.evoro-offer-box ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.evoro-offer-box li + li {
+	margin-top: 4px;
+}
+.evoro-offer-box li::before {
+	content: '';
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin: 0 8px 2px 0;
+	border-radius: 50%;
+	background: var(--evoro-amber);
+}
+
+/* ---------- Message bar (ivory with navy text, rotating; inc/header.php + assets/js/message-bar.js) ---------- */
+.evoro-msgbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 40px;
+	padding: 0 var(--evoro-gutter); /* the arrows line up with the page margins */
+	background: var(--evoro-ivory);
+	color: var(--evoro-ink);
+}
+.evoro-msgbar__track {
+	flex: 1;
+	display: grid;
+	min-width: 0;
+}
+.evoro-msgbar__item {
+	grid-area: 1 / 1;
+	margin: 0;
+	padding: 0 8px;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-transform: none;
+	letter-spacing: 0;
+	text-align: center;
+	color: var(--evoro-ink);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .4s ease, visibility .4s;
+}
+.evoro-msgbar__item.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+.evoro-msgbar__item a,
+.evoro-msgbar__item a:hover {
+	color: inherit;
+	text-decoration: none;
+}
+.evoro-msgbar__item a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--evoro-amber-ink);
+	text-underline-offset: 4px;
+}
+.evoro-msgbar__prev,
+.evoro-msgbar__next {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0 !important;
+	background: transparent !important;
+	color: var(--evoro-ink) !important;
+	font-size: 18px;
+	line-height: 40px;
+	text-transform: none;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+.evoro-msgbar__prev { text-align: left; }
+.evoro-msgbar__next { text-align: right; }
+.evoro-msgbar__prev:hover,
+.evoro-msgbar__next:hover {
+	color: var(--evoro-amber-ink) !important;
+}
+@media only screen and (max-width: 1280px) {
+	.evoro-msgbar {
+		min-height: 36px;
+	}
+	.evoro-msgbar__item {
+		font-size: 13px;
+	}
+	.evoro-msgbar__prev,
+	.evoro-msgbar__next {
+		flex-basis: 32px;
+		width: 32px;
+		height: 36px;
+		line-height: 36px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-msgbar__item { transition: none; }
+}
+
+/* ---------- Header: two rows (header v3 spec). Row 1 logo | search | icons; row 2 the centred menu ---------- */
+header.goldsmith-header-default {
+	flex-direction: column !important;
+	flex-wrap: nowrap !important;
+	align-items: stretch !important;
+}
+header.goldsmith-header-default,
+.has-sticky-header.scroll-start header.goldsmith-header-default,
+.goldsmith-header-mobile-top,
+.has-sticky-header.scroll-start .goldsmith-header-mobile-top {
+	background-color: var(--evoro-white) !important;
+	border-bottom: 0;
+	box-shadow: none;
+}
+header.goldsmith-header-default > .container,
+header.goldsmith-header-default > .evoro-mainnav {
+	flex: 0 0 auto;
+	width: 100%;
+	max-width: none;
+	padding: 0 var(--evoro-gutter);
+	background-color: var(--evoro-white);
+}
+/* Row 1: the search box takes the middle; a linen line under it, inside the page margins */
+header.goldsmith-header-default .goldsmith-header-content,
+.has-sticky-header.scroll-start header.goldsmith-header-default .goldsmith-header-content,
+body:not(.scroll-start) header.goldsmith-header-default .goldsmith-header-content {
+	display: grid !important;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	column-gap: 24px;
+	align-items: center;
+	min-height: 76px;
+	background-color: var(--evoro-white);
+	border-bottom: 1px solid var(--evoro-linen);
+}
+header.goldsmith-header-default .goldsmith-header-top-left,
+header.goldsmith-header-default .goldsmith-header-top-center,
+header.goldsmith-header-default .goldsmith-header-top-right {
+	flex: none;
+	width: auto;
+	max-width: none;
+	min-width: 0;
+}
+header.goldsmith-header-default .goldsmith-header-top-left { justify-self: start; }
+header.goldsmith-header-default .goldsmith-header-top-right { justify-self: end; }
+header.goldsmith-header-default .goldsmith-header-top-center .goldsmith-header-default-inner {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+header.goldsmith-header-default .nt-logo img,
+.has-sticky-header.scroll-start header.goldsmith-header-default .nt-logo img {
+	height: 40px;
+	width: auto;
+	max-width: none;
+}
+
+/* Search box: light warm grey field, magnifier button on the right. Fills the middle of row 1 on desktops,
+   up to 1240px wide on very wide screens (2026-12-07; was 760px). */
+.evoro-search {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 1240px;
+	height: 44px;
+	margin: 0;
+	background: #F4F1EC;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	transition: border-color .2s ease, background-color .2s ease;
+}
+.evoro-search:focus-within {
+	background: var(--evoro-white);
+	border-color: var(--evoro-amber-ink);
+}
+.evoro-search .evoro-search__input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0 16px;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	color: var(--evoro-ink);
+}
+.evoro-search .evoro-search__input::placeholder {
+	color: var(--evoro-slate);
+	opacity: 1;
+}
+.evoro-search .evoro-search__btn {
+	flex: 0 0 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 100%;
+	padding: 0;
+	border: 0 !important;
+	border-radius: 0 4px 4px 0;
+	background: transparent !important;
+	cursor: pointer;
+}
+.evoro-search .evoro-search__btn .goldsmith-svg-icon {
+	width: 18px !important;
+	height: 18px !important;
+	fill: var(--evoro-ink) !important;
+}
+.evoro-search .evoro-search__btn:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: -2px;
+}
+
+/* Row 2: centred menu (Goldsmith's header menu and its dropdowns); wraps onto more lines if it grows */
+.evoro-mainnav .goldsmith-header-top-menu-area,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul.navigation {
+	height: auto;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul.primary-menu {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	column-gap: 36px;
+	margin: 0;
+	padding: 0;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item {
+	min-height: 52px;
+	margin: 0;
+	padding: 0;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item > a,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item.has-dropdown > a, /* Goldsmith pads these 15px for its chevron */
+.has-sticky-header.scroll-start .evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 3px 0; /* even top and bottom, so the text lines up with the pill's */
+	color: var(--evoro-ink) !important;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px !important; /* Goldsmith's own rule has the same specificity and loads later */
+	font-weight: 600 !important;
+	line-height: 1.3;
+	letter-spacing: .5px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	border-bottom: 1.5px solid transparent;
+	transition: border-color .2s ease;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item:not(.evoro-menu-pill) > a:hover,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item:not(.evoro-menu-pill):focus-within > a,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.current-menu-item:not(.evoro-menu-pill) > a,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.current-menu-ancestor:not(.evoro-menu-pill) > a {
+	border-bottom-color: var(--evoro-amber-ink);
+}
+/* Small down-chevron after Women / Men */
+.evoro-mainnav .goldsmith-header-top-menu-area li.has-dropdown > a .dropdown-btn {
+	position: static;
+	display: inline-block;
+	transform: rotate(180deg);
+	font-size: 8px;
+	line-height: 1;
+}
+/* Pill: any menu item with the class evoro-menu-pill (Offers) */
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-pill > a,
+.has-sticky-header.scroll-start .evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-pill > a {
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--evoro-amber);
+	color: var(--evoro-ink) !important;
+	transition: background-color .2s ease;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-pill > a:hover,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-pill > a:focus-visible {
+	background: var(--evoro-gold);
+}
+
+/* Offer tags (inc/header.php): each running offer as a navy pill right after Offers, 12px apart; long names end in … */
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-pill + li.evoro-menu-offer-tag {
+	margin-left: -24px; /* the menu's 36px gap less 24 */
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag > a,
+.has-sticky-header.scroll-start .evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag > a {
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory) !important;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag > a:hover,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag > a:focus-visible,
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag.current-menu-item > a {
+	background: var(--evoro-slate);
+}
+.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.evoro-menu-offer-tag > a:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+/* Phone slide-out menu: Offers as an amber pill and the offer tags as navy pills */
+.goldsmith-header-mobile-slide-menu li.evoro-menu-offers > a,
+.goldsmith-header-mobile-slide-menu li.evoro-menu-offer-tag > a {
+	display: inline-block !important;
+	margin: 4px 0;
+	padding: 5px 12px !important;
+	border-radius: 4px;
+	line-height: 1.4;
+	text-decoration: none;
+}
+.goldsmith-header-mobile-slide-menu li.evoro-menu-offers > a { background: var(--evoro-amber); color: var(--evoro-ink) !important; }
+.goldsmith-header-mobile-slide-menu li.evoro-menu-offer-tag > a { background: var(--evoro-navy); color: var(--evoro-ivory) !important; }
+.goldsmith-header-mobile-slide-menu .evoro-menu-offer-tag__text { max-width: 260px; }
+.evoro-menu-offer-tag__text {
+	display: block;
+	max-width: 190px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Dropdowns: white panel under the item, opened by hover or keyboard focus, above the hero */
+.evoro-mainnav .goldsmith-header-top-menu-area ul li > .submenu {
+	display: block;
+	left: 50%;
+	top: 100%;
+	min-width: 240px;
+	width: max-content;
+	margin: 0;
+	padding: 6px 0;
+	background: var(--evoro-white);
+	border-radius: 0 0 4px 4px;
+	box-shadow: 0 8px 24px rgba(27, 34, 54, .08);
+	transform: translateX(-50%);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .2s ease, visibility .2s;
+	z-index: 5;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area ul > li.menu-item:hover > .submenu,
+.evoro-mainnav .goldsmith-header-top-menu-area ul > li.menu-item:focus-within > .submenu {
+	opacity: 1;
+	visibility: visible;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li {
+	padding: 0 22px;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li.menu-item > a {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--evoro-linen);
+	color: var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: .5px;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li.menu-item:last-child > a {
+	border-bottom: 0;
+}
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li.menu-item > a:hover,
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li.menu-item > a:focus-visible,
+.evoro-mainnav .goldsmith-header-top-menu-area ul li .submenu > li.current-menu-item > a {
+	color: var(--evoro-amber-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-mainnav .goldsmith-header-top-menu-area ul li > .submenu,
+	.evoro-mainnav .goldsmith-header-top-menu-area > ul > li.menu-item > a,
+	.evoro-search { transition: none; }
+}
+
+/* Header buttons: navy icons, amber counters with navy text */
+header.goldsmith-header-default .top-action-btn,
+header.goldsmith-header-default .goldsmith-svg-icon,
+.goldsmith-header-mobile-top .top-action-btn,
+.goldsmith-header-mobile-top .goldsmith-svg-icon,
+.goldsmith-header-mobile-top .mobile-toggle {
+	color: var(--evoro-ink) !important;
+	fill: var(--evoro-ink) !important;
+}
+header.goldsmith-header-default .goldsmith-svg-icon {
+	width: 20px !important;
+	height: 20px !important;
+}
+header.goldsmith-header-default .top-action-btn:hover .goldsmith-svg-icon {
+	fill: var(--evoro-amber-ink) !important;
+}
+.goldsmith-header-default .goldsmith-wc-count,
+.goldsmith-header-mobile-top .goldsmith-wc-count,
+.goldsmith-header-default .goldsmith-wishlist-count,
+.goldsmith-header-default .goldsmith-cart-count {
+	background-color: var(--evoro-amber) !important;
+	color: var(--evoro-ink) !important;
+	font-weight: 600;
+}
+
+/* Phones and tablets (Goldsmith switches at 1280px) */
+@media only screen and (max-width: 1280px) {
+	/* The phone header lives in .goldsmith-header-mobile-top-height (a spacer Goldsmith sizes for its
+	   fixed header). Make it a sticky column; the header itself stays in flow. */
+	.goldsmith-header-mobile-top-height {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		display: flex;
+		flex-direction: column;
+		height: auto !important;
+		min-height: 0;
+		width: 100%;
+		max-width: 100vw;
+	}
+	.has-sticky-header .goldsmith-header-mobile-top,
+	.has-sticky-header.scroll-start .goldsmith-header-mobile-top {
+		position: relative !important;
+		top: auto !important;
+		display: grid !important;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		min-height: 60px;
+		width: 100%;
+		padding: 0 var(--evoro-gutter);
+		border-bottom: 1px solid var(--evoro-linen);
+	}
+	/* Goldsmith's shop filter strip sits inside the phone header grid: give it the whole row */
+	.goldsmith-header-mobile-top > .goldsmith-header-bottom-bar {
+		grid-column: 1 / -1;
+	}
+	.goldsmith-header-mobile-top .mobile-toggle { justify-self: start; }
+	.goldsmith-header-mobile-top .goldsmith-header-mobile-logo { justify-self: center; }
+	.goldsmith-header-mobile-top .nt-logo img {
+		height: 32px;
+		width: auto;
+		max-width: none;
+	}
+	/* Goldsmith's SVGs carry width="512"; size them for the phone header */
+	.goldsmith-header-mobile-top .goldsmith-svg-icon {
+		width: 22px !important;
+		height: 22px !important;
+	}
+	/* Three icons (search, cart, order tracking) 12px apart (the gap only: Goldsmith's own 10px right margin goes)
+	   fit the right-hand column on a 390px phone, so the two outer columns stay equal and the logo stays centred
+	   (16px plus that margin pushed it 29px left, 2026-12-10) */
+	.goldsmith-header-mobile-top .goldsmith-header-mobile-top-actions .top-action-btn { margin-right: 0; } /* beats the theme style.css rule, which loads later */
+	.goldsmith-header-mobile-top-actions {
+		justify-self: end;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-left: 0;
+	}
+	@media (max-width: 389px) { /* small phones (360 to 389px): a slightly smaller logo and closer icons keep it centred */
+		.goldsmith-header-mobile-top-actions { gap: 8px; }
+		.goldsmith-header-mobile-top .nt-logo img { height: 28px; }
+	}
+	.goldsmith-header-mobile-top .top-action-btn {
+		position: relative;
+		display: inline-flex;
+	}
+	.goldsmith-header-mobile-top .goldsmith-wc-count {
+		position: absolute;
+		top: -6px;
+		right: -8px;
+	}
+}
+
+/* ---------- Homepage ---------- */
+/* Hero (hero slider, offer pages and homepage v2 specs). Two layouts, no text over either; the whole slide is a link.
+   One fixed frame for both: 1920:600 on desktop, square on phones. Images cover it, so a banner made at
+   1920 × 600 / 1080 × 1080 shows whole and any other shape is trimmed (the offer form warns). */
+.evoro-home-1-hero > .elementor-container,
+.evoro-home-1-hero .elementor-widget-wrap,
+.evoro-home-1-hero .elementor-widget-shortcode,
+.evoro-home-1-hero .elementor-shortcode {
+	padding: 0 !important;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100%;
+}
+.evoro-hero {
+	position: relative;
+	box-sizing: border-box;
+	overflow: hidden;
+	aspect-ratio: 1920 / 600;
+	background: var(--evoro-linen);
+}
+.evoro-hero__slides,
+.evoro-hero__slide {
+	position: absolute;
+	inset: 0;
+}
+.evoro-hero__slide {
+	display: block;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 1s ease, visibility 1s;
+}
+.evoro-hero__slide.is-active {
+	opacity: 1;
+	visibility: visible;
+	z-index: 1;
+}
+.evoro-hero__slide:focus-visible {
+	outline: 3px solid var(--evoro-amber);
+	outline-offset: -3px;
+}
+.evoro-hero__picture {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.evoro-hero .evoro-hero__img { /* beats Elementor's and Goldsmith's img { height: auto } */
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover;
+	object-position: 50% 20%; /* faces usually sit in the top third */
+}
+.evoro-hero--banner .evoro-hero__img {
+	object-position: 50% 50%; /* off-shape banners lose equal edges */
+}
+.evoro-hero__dots {
+	position: absolute;
+	z-index: 3;
+	left: 50%;
+	bottom: 18px;
+	display: flex;
+	gap: 10px;
+	transform: translateX(-50%);
+}
+.evoro-hero__dot {
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	border: 1px solid var(--evoro-navy);
+	border-radius: 50%;
+	background: var(--evoro-ivory);
+	cursor: pointer;
+}
+.evoro-hero__dot[aria-current="true"] {
+	background: var(--evoro-amber);
+}
+.evoro-hero__dot:focus-visible {
+	outline: 2px solid var(--evoro-amber);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-hero__slide { transition: none; }
+}
+@media (max-width: 767px) {
+	.evoro-hero {
+		aspect-ratio: 1 / 1;
+	}
+	.evoro-hero--photo .evoro-hero__slide--crop-left .evoro-hero__img { object-position: 20% 20%; }
+	.evoro-hero--photo .evoro-hero__slide--crop-center .evoro-hero__img { object-position: 50% 20%; }
+	.evoro-hero--photo .evoro-hero__slide--crop-right .evoro-hero__img { object-position: 80% 20%; }
+	.evoro-hero__dots {
+		bottom: 14px;
+	}
+}
+
+/* Homepage section titles (homepage v3): bold Montserrat capitals from Elementor; the accent word in amber, same font */
+.evoro-home-title .evoro-accent {
+	font-family: inherit;
+	font-style: normal;
+	font-weight: inherit;
+	color: var(--evoro-amber-ink);
+}
+
+/* Homepage gallery (inc/home-gallery.php): two square photos, 50/50 edge to edge, stacked on phones; gentle zoom on hover */
+.evoro-home-gallery > .elementor-container,
+.evoro-home-gallery .elementor-widget-wrap,
+.evoro-home-gallery .elementor-widget-shortcode,
+.evoro-home-gallery .elementor-shortcode {
+	padding: 0 !important;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100%;
+}
+/* Gallery (homepage gallery panels spec): a screen-tall row of 4 to 6 photo strips; the active one is wide and
+   the next widens every 4s or on hover (home-gallery.js). Phones: one photo at a time, fading, with dots.
+   --evoro-header-h is the sticky header's height, measured by the script (fallbacks below). */
+.evoro-gallery {
+	--evoro-header-h: 128px;
+	position: relative;
+	display: flex;
+	gap: 6px;
+	width: 100%;
+	height: max(480px, calc(100vh - var(--evoro-header-h)));
+	height: max(480px, calc(100svh - var(--evoro-header-h)));
+	background: var(--evoro-ivory);
+}
+.evoro-gallery__panel {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	background: var(--evoro-linen);
+	transition: flex-grow .8s ease;
+}
+.evoro-gallery__panel.is-active {
+	flex-grow: 4.2;
+}
+.evoro-gallery__panel::after { /* a soft navy shade at the foot of each strip */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 55%, rgba(27, 34, 54, .45));
+	pointer-events: none;
+}
+.evoro-gallery .evoro-gallery__img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover;
+	object-position: 50% 20%; /* faces usually sit in the top third */
+}
+.evoro-gallery__dots {
+	display: none;
+}
+@media (max-width: 767px) {
+	.evoro-gallery {
+		--evoro-header-h: 60px;
+		display: block;
+	}
+	.evoro-gallery__panel {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity .8s ease;
+	}
+	.evoro-gallery__panel.is-active {
+		opacity: 1;
+		z-index: 1;
+	}
+	.evoro-gallery__dots {
+		position: absolute;
+		z-index: 2;
+		left: 50%;
+		bottom: 16px;
+		display: flex;
+		gap: 8px;
+		transform: translateX(-50%);
+	}
+	.evoro-gallery__dots span {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: rgba(252, 243, 231, .6);
+		transition: background-color .3s ease;
+	}
+	.evoro-gallery__dots span.is-on {
+		background: var(--evoro-amber);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-gallery__panel,
+	.evoro-gallery__dots span { transition: none; }
+}
+
+/* Category cards (homepage): a round photo in a thin ring with the name underneath, in a centred row.
+   Desktop (1025px+): every category in one row; tablets and phones swipe, with round arrows
+   (assets/js/home-categories.js, which also sets --evoro-cat-n to the number of categories). */
+.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-item-inner {
+	margin-top: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	text-align: center;
+}
+.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-thumb {
+	position: relative;
+	box-sizing: border-box;
+	width: 112px;
+	height: 112px;
+	padding: 0;
+	margin: 1px auto 0; /* room for the ring */
+	border: 4px solid var(--evoro-white);
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px var(--evoro-linen);
+	overflow: hidden;
+	background: var(--evoro-linen);
+	transition: box-shadow .2s ease;
+}
+.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-thumb img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	border-radius: 50%;
+	transform: none;
+	object-fit: cover;
+	object-position: 50% 22%;
+	transition: transform .4s ease;
+}
+.evoro-home-3-categories .goldsmith-category-item:hover .goldsmith-category-thumb img {
+	transform: scale(1.06);
+}
+.evoro-home-3-categories .goldsmith-category-item:hover .goldsmith-category-thumb {
+	box-shadow: 0 0 0 1px var(--evoro-clay);
+}
+.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-content {
+	margin: 0;
+	padding: 12px 4px 2px;
+	background: transparent;
+}
+.evoro-home-3-categories .goldsmith-category-content .goldsmith-category-title,
+.evoro-home-3-categories .goldsmith-category-item .title {
+	margin: 0;
+	overflow: hidden;
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.4;
+	text-align: center;
+	text-transform: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--evoro-ink);
+}
+.evoro-home-3-categories .goldsmith-category-link { display: block; text-decoration: none; }
+.evoro-home-3-categories .goldsmith-category-link:focus-visible { outline: none; }
+.evoro-home-3-categories .goldsmith-category-link:focus-visible .goldsmith-category-thumb {
+	box-shadow: 0 0 0 2px var(--evoro-amber-ink);
+}
+.evoro-cat-slider {
+	position: relative;
+	margin: 0 auto;
+}
+/* Desktop: the row is only as wide as its circles (about 140px each), centred */
+@media (min-width: 1025px) {
+	.evoro-cat-slider { max-width: calc(var(--evoro-cat-n, 6) * 140px); }
+}
+.evoro-cat-arrow {
+	position: absolute;
+	z-index: 2;
+	top: 57px; /* centred on the circles */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--evoro-white);
+	color: var(--evoro-ink);
+	box-shadow: 0 4px 14px rgba(27, 34, 54, .18);
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+.evoro-cat-arrow--prev { left: -6px; }
+.evoro-cat-arrow--next { right: -6px; }
+.evoro-cat-arrow:hover { color: var(--evoro-amber-ink); }
+.evoro-cat-arrow:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+.evoro-cat-arrow:disabled {
+	visibility: hidden;
+}
+@media (max-width: 767px) {
+	.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-thumb { width: 80px; height: 80px; border-width: 3px; }
+	.evoro-home-3-categories .goldsmith-category-content .goldsmith-category-title { font-size: 12px; }
+	.evoro-cat-arrow { top: 41px; width: 30px; height: 30px; }
+	.evoro-cat-arrow--prev { left: -4px; }
+	.evoro-cat-arrow--next { right: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-thumb,
+	.evoro-home-3-categories .goldsmith-category-item .goldsmith-category-thumb img { transition: none; }
+}
+
+/* Department sections (inc/home-departments.php): a tall banner beside a 3-up product carousel; the banner side
+   alternates (Women left, Men right, Unisex left). Tablets and phones: banner on top, then the carousel.
+   Space between the three: about 140px on desktop, 100px on tablets, 76px on phones (the section padding below plus
+   Elementor's 20px widget margin; !important beats the padding set in Elementor). */
+.elementor-section.evoro-home-5-dept {
+	padding-top: 60px !important;
+	padding-bottom: 60px !important;
+}
+@media (max-width: 1023px) {
+	.elementor-section.evoro-home-5-dept { padding-top: 40px !important; padding-bottom: 40px !important; }
+}
+@media (max-width: 767px) {
+	.elementor-section.evoro-home-5-dept { padding-top: 28px !important; padding-bottom: 28px !important; }
+}
+.evoro-dept {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: 24px;
+	align-items: stretch;
+}
+.evoro-dept--banner-right { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.evoro-dept--banner-right .evoro-dept__banner { order: 2; }
+.evoro-dept__products { min-width: 0; }
+.evoro-dept__banner {
+	position: relative;
+	display: block;
+	min-height: 420px;
+	overflow: hidden;
+	background: var(--evoro-linen);
+	text-decoration: none;
+}
+.evoro-dept .evoro-dept__img { /* beats img { height: auto } */
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	object-position: 50% 20%;
+	transition: transform .6s ease;
+}
+.evoro-dept__banner::after { /* a navy shade at the foot so the words read on any photo */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 45%, rgba(27, 34, 54, .7));
+	pointer-events: none;
+}
+.evoro-dept--no-photo .evoro-dept__banner::after { display: none; }
+.evoro-dept__text {
+	position: absolute;
+	z-index: 1;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 32px;
+	color: var(--evoro-ivory);
+}
+.evoro-dept__eyebrow {
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.evoro-dept .evoro-dept__title {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .02em;
+	text-transform: uppercase;
+	color: var(--evoro-ivory);
+}
+.evoro-dept__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	border-bottom: 1.5px solid currentColor;
+	padding-bottom: 2px;
+}
+.evoro-dept--no-photo .evoro-dept__text,
+.evoro-dept--no-photo .evoro-dept__title { color: var(--evoro-ink); } /* no photo: dark words on linen */
+@media (hover: hover) {
+	.evoro-dept__banner:hover .evoro-dept__img { transform: scale(1.04); }
+	.evoro-dept__banner:hover .evoro-dept__cta { color: var(--evoro-amber); }
+}
+.evoro-dept__banner:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+	.evoro-dept,
+	.evoro-dept--banner-right { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.evoro-dept--banner-right .evoro-dept__banner { order: 0; }
+	.evoro-dept__banner { min-height: 0; aspect-ratio: 16 / 10; }
+	.evoro-dept .evoro-dept__title { font-size: 22px; }
+	.evoro-dept__text { padding: 20px; gap: 8px; }
+}
+@media (max-width: 767px) {
+	.evoro-dept__banner { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-dept .evoro-dept__img { transition: none; }
+}
+
+/* Reviews (homepage v3): box cards in Goldsmith's Testimonials Carousel on the ivory band; 3 / 2 / 1 per view */
+.evoro-reviews .goldsmith-testimonials .slick-list {
+	margin: 0 -12px;
+	padding: 4px 0 !important;
+}
+.evoro-reviews .slick-track {
+	display: flex !important;
+}
+/* Each review item is the slick slide itself: the gap is its margin (slick subtracts it from the slide width). */
+.evoro-reviews .goldsmith-testimonial-item {
+	display: flex !important;
+	flex-direction: column;
+	justify-content: space-between;
+	height: auto;
+	margin: 0 12px;
+	box-sizing: border-box;
+	padding: 28px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 0;
+	background: var(--evoro-white);
+	text-align: left;
+}
+.evoro-reviews .goldsmith-testimonial-content {
+	margin: 0 0 20px;
+}
+.evoro-reviews .goldsmith-testimonial-content::before {
+	content: "★★★★★";
+	display: block;
+	margin-bottom: 14px;
+	font-size: 16px;
+	letter-spacing: 3px;
+	color: var(--evoro-amber);
+}
+.evoro-reviews .goldsmith-testimonial-content p {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 15px;
+	font-style: normal;
+	line-height: 1.6;
+	color: var(--evoro-ink);
+}
+.evoro-reviews .goldsmith-testimonial-info {
+	justify-content: flex-start !important;
+	text-align: left;
+}
+.evoro-reviews .goldsmith-testimonial-info .name {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-reviews .goldsmith-testimonial-info .position {
+	display: block;
+	margin-top: 2px;
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	letter-spacing: .02em;
+	text-transform: none;
+	color: var(--evoro-ink);
+}
+.evoro-reviews .slick-dots {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.evoro-reviews .slick-dots li {
+	margin: 0;
+}
+.evoro-reviews .slick-dots button {
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	border: 1px solid var(--evoro-navy);
+	border-radius: 50%;
+	background: transparent;
+	font-size: 0;
+	cursor: pointer;
+}
+.evoro-reviews .slick-dots .slick-active button {
+	background: var(--evoro-amber);
+	border-color: var(--evoro-amber);
+}
+.evoro-reviews .slick-dots button:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+@media (max-width: 767px) {
+	.evoro-reviews .goldsmith-testimonial-item { padding: 22px; }
+}
+
+/* Newsletter (MailPoet) */
+.evoro-newsletter .mailpoet_form { max-width: 520px; margin: 0 auto; padding: 0 !important; }
+.evoro-newsletter .mailpoet_form form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.evoro-newsletter .mailpoet_paragraph { flex: 1 1 260px; margin: 0 !important; }
+.evoro-newsletter .mailpoet_paragraph.last { flex: 0 0 auto; }
+.evoro-newsletter input.mailpoet_text {
+	width: 100% !important;
+	border: 1px solid var(--evoro-linen) !important;
+	background: #fff !important;
+	border-radius: 999px !important;
+	padding: 13px 20px !important;
+	font-family: var(--evoro-font-sans);
+}
+.evoro-newsletter input.mailpoet_submit {
+	background: var(--evoro-amber) !important;
+	color: var(--evoro-ink) !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	padding: 13px 28px !important;
+	font-family: var(--evoro-font-sans);
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	font-size: 12px;
+}
+
+/* ---------- Size guide / delivery popups ---------- */
+.evoro-size-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 6px 0 14px;
+	font-family: var(--evoro-font-sans);
+}
+.evoro-size-table th,
+.evoro-size-table td {
+	padding: 9px 10px;
+	text-align: center;
+	border-bottom: 1px solid var(--evoro-linen);
+}
+.evoro-size-table thead th {
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+	font-weight: 600;
+	font-size: 11px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+.evoro-size-table tbody tr:nth-child(even) td {
+	background: var(--evoro-ivory);
+}
+.evoro-note {
+	font-size: 12px;
+	color: var(--evoro-ink);
+}
+.evoro-delivery h4 {
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	margin: 14px 0 6px;
+}
+
+/* ---------- Shop / category page title band (ivory) ---------- */
+.goldsmith-shop-hero,
+.goldsmith-page-hero {
+	background-color: var(--evoro-ivory) !important;
+	background-image: none !important;
+}
+.goldsmith-shop-hero .page-title,
+.goldsmith-page-hero .page-title,
+.goldsmith-shop-hero h1,
+.goldsmith-page-hero h1 {
+	color: var(--evoro-ink) !important;
+	font-family: var(--evoro-font-serif);
+}
+.goldsmith-shop-hero .goldsmith-breadcrumb a,
+.goldsmith-shop-hero .goldsmith-breadcrumb li,
+.goldsmith-page-hero .goldsmith-breadcrumb a,
+.goldsmith-page-hero .goldsmith-breadcrumb li {
+	color: var(--evoro-ink) !important;
+}
+
+/* Sidebar filter headings */
+.shop-page-sidebar .widget-title,
+.goldsmith-shop-sidebar .widget-title,
+.nt-sidebar-inner-widget-title {
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+
+/* ---------- Offer page (/offers/<name>/, inc/offer-page.php; offer pages spec) ---------- */
+.evoro-offer {
+	background: var(--evoro-white);
+}
+.evoro-offer__hero {
+	background: var(--evoro-linen);
+	line-height: 0;
+}
+.evoro-offer__banner,
+.evoro-offer__banner img {
+	display: block;
+	width: 100% !important;
+	max-width: none !important;
+	height: auto !important;
+}
+.evoro-offer__intro {
+	padding: 64px 24px 48px;
+	background: var(--evoro-ivory);
+	text-align: center;
+	color: var(--evoro-ink);
+}
+.evoro-offer__crumbs {
+	margin: 0 0 28px;
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-offer__crumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+.evoro-offer__crumbs a:hover {
+	color: var(--evoro-amber-ink);
+}
+.evoro-offer__crumbs span[aria-hidden] {
+	margin: 0 6px;
+}
+.evoro-offer__eyebrow {
+	margin: 0 0 12px;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--evoro-amber-ink);
+}
+.evoro-offer .evoro-offer__title {
+	margin: 0 0 20px;
+	font-family: var(--evoro-font-serif);
+	font-size: 52px;
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-offer__desc {
+	max-width: 640px;
+	margin: 0 auto;
+	font-size: 15px;
+	line-height: 1.75;
+	color: var(--evoro-ink);
+}
+.evoro-offer__desc p {
+	margin: 0 0 12px;
+}
+/* Countdown to the offer's end (inc/offer-page.php, offer-countdown.js): three navy boxes, Days / Hours / Mins */
+.evoro-countdown {
+	margin: 22px 0 0;
+}
+.evoro-countdown__label,
+.evoro-countdown__date {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--evoro-amber-ink);
+}
+.evoro-countdown__date {
+	margin-top: 10px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	color: var(--evoro-ink);
+}
+.evoro-countdown__boxes {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+.evoro-countdown__box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 78px;
+	padding: 12px 10px 10px;
+	border-radius: 4px;
+	background: var(--evoro-navy);
+}
+.evoro-countdown__box b {
+	font-family: var(--evoro-font-sans);
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--evoro-ivory);
+	font-variant-numeric: tabular-nums;
+}
+.evoro-countdown__box small {
+	margin-top: 6px;
+	font-family: var(--evoro-font-sans);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--evoro-amber);
+}
+@media (max-width: 767px) {
+	.evoro-countdown__boxes { gap: 8px; }
+	.evoro-countdown__box { min-width: 64px; padding: 10px 8px 8px; }
+	.evoro-countdown__box b { font-size: 24px; }
+}
+.evoro-offer__ended {
+	display: inline-block;
+	margin: 18px 0 0;
+	padding: 6px 14px;
+	border: 1px solid var(--evoro-amber-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--evoro-amber-ink);
+}
+.evoro-offer__ended {
+	border-color: var(--evoro-slate);
+	color: var(--evoro-ink);
+}
+/* More images: a lookbook row (3 across); phones swipe sideways inside the row */
+.evoro-offer__gallery {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	max-width: 1360px;
+	margin: 0 auto;
+	padding: 48px 40px 0;
+}
+.evoro-offer__gallery a {
+	display: block;
+	overflow: hidden;
+	background: var(--evoro-linen);
+}
+.evoro-offer__gallery img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	transition: transform .4s ease;
+}
+.evoro-offer__gallery a:hover img {
+	transform: scale(1.03);
+}
+.evoro-offer__products {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 56px 40px 72px;
+}
+.evoro-offer__products h2 {
+	margin: 0 0 32px;
+	font-family: var(--evoro-font-serif);
+	font-size: 36px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+/* "Shop the offer" (offer-page.php): the title, the shop's category strip under it (only the offer's categories),
+   then a section per category; a strip card scrolls to its section, clear of the sticky header */
+html:has(.evoro-offer__group) { scroll-behavior: smooth; }
+.evoro-offer__products .evoro-shop-cats { margin-bottom: 40px; }
+.evoro-offer__group { scroll-margin-top: 140px; }
+.evoro-offer__group + .evoro-offer__group { margin-top: 48px; }
+.evoro-offer__group-title {
+	margin: 0 0 20px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--evoro-linen);
+	font-family: var(--evoro-font-sans);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: .5px;
+	color: var(--evoro-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+	html:has(.evoro-offer__group) { scroll-behavior: auto; }
+}
+@media (max-width: 767px) {
+	.evoro-offer__products .evoro-shop-cats { margin-bottom: 28px; }
+	.evoro-offer__group { scroll-margin-top: 80px; }
+	.evoro-offer__group + .evoro-offer__group { margin-top: 36px; }
+	.evoro-offer__group-title { font-size: 17px; margin-bottom: 16px; }
+	.evoro-offer__intro {
+		padding: 40px 16px 32px;
+	}
+	.evoro-offer .evoro-offer__title {
+		font-size: 34px;
+		letter-spacing: 1px;
+	}
+	.evoro-offer__gallery {
+		display: flex;
+		gap: 12px;
+		padding: 32px 16px 0;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.evoro-offer__gallery::-webkit-scrollbar { display: none; }
+	.evoro-offer__gallery a {
+		flex: 0 0 80%;
+		scroll-snap-align: start;
+	}
+	.evoro-offer__products {
+		padding: 40px 16px 56px;
+	}
+	.evoro-offer__products h2 {
+		font-size: 28px;
+		margin-bottom: 24px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-offer__gallery img { transition: none; }
+}
+
+/* ---------- Offers page ---------- */
+/* Same width and spacing as the shop: full page width (Goldsmith caps default pages at 780px) and 50px under the title band */
+.evoro-offers-page .nt-goldsmith-content.content-container {
+	max-width: none;
+}
+.evoro-offers-page #nt-page.nt-goldsmith-inner-container {
+	padding-top: 50px;
+}
+.evoro-offers .evoro-offer-band {
+	text-align: center;
+	margin: 0 0 28px;
+	border-radius: 2px;
+}
+.evoro-offer-band__badge {
+	display: inline-block;
+	background: var(--evoro-amber);
+	color: var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	padding: 5px 10px;
+	border-radius: 2px;
+	margin-bottom: 10px;
+}
+.evoro-offer-band__title {
+	color: var(--evoro-ivory) !important;
+	font-size: 34px;
+	margin: 0;
+}
+.evoro-offer-band__subtitle {
+	margin: 6px 0 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--evoro-ivory);
+	opacity: .85;
+}
+
+/* Current offers as cards (inc/offers-page.php): banner, small line, title, "View offer →" */
+.evoro-offers__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	margin: 0 0 64px;
+}
+.evoro-offer-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--evoro-white);
+	border: 1px solid var(--evoro-linen);
+	color: var(--evoro-ink);
+	text-decoration: none;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.evoro-offer-card:hover,
+.evoro-offer-card:focus-visible {
+	border-color: var(--evoro-amber-ink);
+	box-shadow: 0 8px 24px rgba(27, 34, 54, .08);
+	color: var(--evoro-ink);
+}
+.evoro-offer-card:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+.evoro-offer-card__banner,
+.evoro-offer-card__banner img {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	max-width: none !important;
+	background: var(--evoro-linen);
+}
+.evoro-offer-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 28px 24px 32px;
+	text-align: center;
+}
+.evoro-offer-card--text .evoro-offer-card__body {
+	justify-content: center;
+	min-height: 220px;
+	background: var(--evoro-ivory);
+}
+.evoro-offer-card__eyebrow {
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--evoro-amber-ink);
+}
+.evoro-offers .evoro-offer-card__title {
+	margin: 0;
+	font-family: var(--evoro-font-serif);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-offer-card__cta {
+	margin-top: 6px;
+	padding-bottom: 2px;
+	border-bottom: 1.5px solid var(--evoro-amber-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+}
+/* Homepage "Hot Offers" (inc/offers-page.php [evoro_home_offers]): the same cards; one offer sits centred, not
+   half the row; with no offer running the whole section (title and button too) is hidden */
+.evoro-home-offers .evoro-offers__list { margin: 0; }
+.evoro-home-offers .evoro-offers__list[data-count="1"] { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.elementor-section.evoro-home-5-offers:not(:has(.evoro-home-offers)) { display: none; }
+@media (min-width: 1024px) {
+	.evoro-home-offers .evoro-offers__list[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* "Shop all offers": every offer's products, the category strip and a section per category (offer-page.php) */
+.evoro-offers__products { margin: 0 0 64px; }
+.evoro-offers__products .evoro-shop-cats { margin: 32px 0 40px; }
+@media (max-width: 767px) {
+	.evoro-offers__list {
+		grid-template-columns: 1fr;
+		gap: 16px;
+		margin-bottom: 40px;
+	}
+	.evoro-offers__products { margin-bottom: 40px; }
+	.evoro-offers__products .evoro-shop-cats { margin: 24px 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-offer-card { transition: none; }
+}
+
+/* ---------- Footer (navy) ---------- */
+.evoro-footer,
+.evoro-footer p {
+	color: var(--evoro-ivory);
+}
+.evoro-footer a {
+	color: var(--evoro-ivory);
+}
+.evoro-footer a:hover,
+.evoro-footer .elementor-icon-list-item a:hover .elementor-icon-list-text {
+	color: var(--evoro-amber) !important;
+}
+.evoro-footer .elementor-icon-list-icon {
+	display: none;
+}
+.evoro-footer .evoro-note {
+	color: var(--evoro-ivory);
+	opacity: .6;
+}
+.evoro-footer-social .elementor-social-icon:hover {
+	background-color: var(--evoro-amber) !important;
+}
+.evoro-footer-social .elementor-social-icon:hover i,
+.evoro-footer-social .elementor-social-icon:hover svg {
+	color: var(--evoro-ink) !important;
+	fill: var(--evoro-ink) !important;
+}
+.evoro-pay-logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: flex-end;
+}
+.evoro-pay-logos img.evoro-pay-logo { /* the providers' logos, each centred on a white badge of one fixed size (beats Elementor's img { height: auto }) */
+	box-sizing: border-box;
+	width: 60px !important;
+	height: 36px !important;
+	max-width: none;
+	object-fit: contain;
+	display: block;
+	padding: 4px;
+	border-radius: 4px;
+	background: #fff;
+}
+.evoro-footer-bottom p {
+	margin: 0;
+	opacity: .8;
+}
+@media (max-width: 767px) {
+	.evoro-pay-logos { justify-content: center; }
+	.evoro-footer-bottom .elementor-widget-text-editor { text-align: center; }
+}
+
+/* ---------- Product page photos (inc/product-page.php): every photo in a 2-column grid of 3:4 photos ---------- */
+.evoro-pgallery {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+.evoro-pgallery__item {
+	display: block;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background: var(--evoro-linen);
+	cursor: zoom-in;
+}
+.evoro-pgallery .evoro-pgallery__img { /* beats img { height: auto } */
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	object-position: 50% 20%;
+	transition: transform .5s ease;
+}
+@media (hover: hover) {
+	.evoro-pgallery__item:hover .evoro-pgallery__img { transform: scale(1.03); }
+}
+.evoro-pgallery__item:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-pgallery[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+/* Wide screens: the photo column scrolls with the page until its last row reaches the bottom of the screen, then
+   stays put while the right column keeps scrolling (product-options.js sets --evoro-gallery-top; a short photo
+   column simply stays under the header) */
+@media (min-width: 992px) {
+	.goldsmith-row-summary { align-items: flex-start; }
+	.goldsmith-row-summary > .goldsmith-product-gallery-col.evoro-gallery-sticky {
+		position: sticky;
+		top: var(--evoro-gallery-top, 150px);
+		align-self: flex-start;
+	}
+}
+/* Wide screens: photos a little smaller than before (the gallery is 58% of the row, about 370px a photo) */
+@media (min-width: 992px) {
+	.goldsmith-row-summary > .goldsmith-product-gallery-col {
+		flex: 0 0 58%;
+		max-width: 58%;
+	}
+	.goldsmith-row-summary > .goldsmith-product-summary-col {
+		flex: 0 0 42%;
+		max-width: 42%;
+		padding-left: 40px;
+	}
+}
+/* Phones: a one-photo slider (swipe sideways), with dots under it (product-options.js) */
+.evoro-pgallery-dots { display: none; }
+@media (max-width: 767px) {
+	.evoro-pgallery {
+		display: flex;
+		gap: 0;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+	.evoro-pgallery::-webkit-scrollbar { display: none; }
+	.evoro-pgallery__item { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+	.evoro-pgallery-dots {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin: 12px 0 4px;
+	}
+	.evoro-pgallery-dots button {
+		width: 8px;
+		height: 8px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--evoro-linen);
+		cursor: pointer;
+		transition: background-color .2s ease, width .2s ease;
+	}
+	.evoro-pgallery-dots button[aria-current="true"] { width: 20px; border-radius: 4px; background: var(--evoro-ink); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+	.evoro-pgallery { scroll-behavior: auto; }
+	.evoro-pgallery-dots button { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evoro-pgallery .evoro-pgallery__img { transition: none; }
+}
+
+/* ---------- Product page options: Size and Colour tags (inc/product-options.php) ---------- */
+.variations_form .goldsmith-terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: 100%;
+}
+.variations_form .goldsmith-terms .goldsmith-term {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 44px;
+	height: auto;
+	min-height: 36px;
+	margin: 0;
+	padding: 8px 14px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 4px;
+	background: var(--evoro-ivory);
+	color: var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-transform: none;
+	cursor: pointer;
+	box-shadow: none;
+}
+.variations_form .goldsmith-terms .goldsmith-term:hover {
+	border-color: var(--evoro-ink);
+}
+/* Goldsmith centres its ✓ (picked) and ✖ (unavailable) icons over the tag's name: the tick becomes a small
+   badge on the top-right corner, and the ✖ goes (the faded, struck-through tag already says it) */
+.variations_form .goldsmith-terms .goldsmith-term {
+	position: relative;
+	overflow: visible;
+}
+.variations_form .goldsmith-terms .goldsmith-term.goldsmith-selected::before {
+	top: -7px !important;
+	right: -7px !important;
+	left: auto !important;
+	bottom: auto !important;
+	width: 16px !important;
+	height: 16px !important;
+	min-width: 16px !important;
+	min-height: 16px !important;
+	margin: 0 !important;
+	transform: none !important;
+	font-size: 10px;
+	line-height: 1;
+	border: 2px solid #fff;
+	box-sizing: border-box;
+	z-index: 1;
+}
+.variations_form .goldsmith-terms .goldsmith-term.goldsmith-disabled::before {
+	display: none !important;
+}
+.variations_form .goldsmith-terms .goldsmith-term.goldsmith-selected {
+	background: var(--evoro-navy);
+	border-color: var(--evoro-ink);
+	color: var(--evoro-ivory);
+}
+.variations_form .goldsmith-terms .goldsmith-term.goldsmith-disabled {
+	opacity: .4;
+	cursor: not-allowed;
+	border-color: var(--evoro-linen);
+	background-image: linear-gradient(to top right, transparent calc(50% - .5px), var(--evoro-navy) 50%, transparent calc(50% + .5px));
+}
+.variations_form .goldsmith-terms .goldsmith-term:focus-visible {
+	outline: 2px solid var(--evoro-amber-ink);
+	outline-offset: 2px;
+}
+.variations_form .goldsmith-terms .evoro-tag__dot {
+	flex: 0 0 auto;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--evoro-colour);
+	border: 1px solid rgba(27, 34, 54, .2);
+}
+.variations_form .goldsmith-term.goldsmith-selected .evoro-tag__dot {
+	border-color: rgba(252, 243, 231, .6);
+}
+
+/* Colour: dots like the product cards' (no names; the picked name follows the "Colour" title, product-options.js).
+   A 2px ring marks the picked dot; a sold-out colour fades with a line through. */
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] { gap: 10px; }
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term {
+	justify-content: center;
+	gap: 0; /* the hidden name is still a (zero-width) item: no gap beside it, so the dot sits dead centre */
+	width: 34px;
+	min-width: 34px;
+	height: 34px;
+	min-height: 34px;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 50%;
+	background: transparent;
+	font-size: 0; /* the name stays for screen readers (aria-label) and the hover hint */
+	color: transparent;
+}
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term:hover { border-color: var(--evoro-linen); }
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term.goldsmith-selected {
+	border-color: var(--evoro-ink);
+	background: transparent;
+}
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term::before { display: none !important; }
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .evoro-tag__dot {
+	width: 24px;
+	height: 24px;
+	border: 0;
+	box-shadow: 0 0 0 1px rgba(60, 66, 90, .25);
+}
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term .term-hint { font-size: 12px; }
+.variations_form .goldsmith-terms[data-attribute="pa_colour"] .goldsmith-term.goldsmith-disabled {
+	opacity: .35;
+	border-color: transparent;
+	background: linear-gradient(to top right, transparent calc(50% - 1px), var(--evoro-ink) 50%, transparent calc(50% + 1px));
+}
+.evoro-picked-name {
+	align-self: center;
+	margin-left: 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--evoro-ink);
+}
+
+/* Stock: the count for the picked size and colour ("8 in stock"); low stock in amber ("Only 2 left").
+   The quantity's + stops at the stock, with a note. */
+.single-product .goldsmith-product-summary .stock.in-stock,
+.single-product .woocommerce-variation-availability .stock.in-stock {
+	color: var(--evoro-ink);
+	font-size: 13px;
+	font-weight: 600;
+	margin: 8px 0 0;
+}
+.single-product .goldsmith-product-summary .stock.in-stock::before,
+.single-product .woocommerce-variation-availability .stock.in-stock::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: #2E8B57; /* in stock */
+	vertical-align: 1px;
+}
+.single-product .stock.in-stock.evoro-stock-low { color: var(--evoro-amber-ink); }
+.single-product .stock.in-stock.evoro-stock-low::before { background: var(--evoro-amber); }
+/* Quantity: a clear box (Goldsmith drew − and + in the pale linen colour, so they looked switched off);
+   the number sits in a square-cornered middle cell */
+.single-product form.cart .quantity {
+	display: inline-flex;
+	align-items: stretch;
+	justify-content: flex-start;
+	flex: 0 0 auto;
+	width: auto !important; /* Goldsmith fixes it at 120px (width and max-width) with side padding */
+	max-width: none !important;
+	min-width: 0;
+	padding: 0 !important;
+	height: 46px;
+	border: 1px solid #C9BFB2;
+	border-radius: 4px;
+	overflow: hidden;
+	background: var(--evoro-white);
+}
+.single-product form.cart .quantity .quantity-button { /* Goldsmith places these absolutely; here they are cells */
+	position: relative;
+	top: auto;
+	left: auto;
+	right: auto;
+	order: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 42px;
+	width: 42px;
+	height: auto;
+	align-self: stretch;
+	color: var(--evoro-ink) !important;
+	border-color: transparent !important;
+	background: var(--evoro-white);
+	font-size: 18px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color .2s ease;
+}
+.single-product form.cart .quantity .quantity-button:hover { background: var(--evoro-ivory); }
+.single-product form.cart .quantity .quantity-button::before,
+.single-product form.cart .quantity .quantity-button::after { background-color: var(--evoro-ink) !important; } /* the − and + strokes */
+.single-product form.cart .quantity input.qty {
+	order: 0;
+	flex: 0 0 52px;
+	width: 52px;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0 !important;
+	border-left: 1px solid #C9BFB2 !important;
+	border-right: 1px solid #C9BFB2 !important;
+	border-radius: 0 !important;
+	background: var(--evoro-white) !important;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--evoro-ink);
+	text-align: center;
+}
+.single-product form.cart .quantity-button.is-disabled {
+	opacity: .3;
+	pointer-events: none;
+}
+.single-product form.cart .evoro-qty-note {
+	order: 10;
+	flex: 0 0 100%;
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: var(--evoro-ink);
+}
+
+/* ---------- Cart, mini-cart, checkout, my account ---------- */
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce-page form .form-row .select2-container .select2-selection,
+.woocommerce .quantity .qty,
+.woocommerce-cart table.cart td.actions .coupon .input-text {
+	background-color: var(--evoro-ivory) !important;
+	border: 1px solid var(--evoro-linen) !important;
+	color: var(--evoro-ink);
+	border-radius: 4px;
+}
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row textarea:focus {
+	border-color: var(--evoro-amber) !important;
+	outline: none;
+}
+.woocommerce-checkout #order_review_heading,
+.woocommerce-checkout h3,
+.cart_totals h2,
+.woocommerce-MyAccount-content h2,
+.woocommerce-MyAccount-content h3 {
+	font-family: var(--evoro-font-serif);
+	color: var(--evoro-ink);
+}
+.woocommerce-checkout-review-order-table th,
+.woocommerce-checkout-review-order-table td,
+.shop_table th,
+.shop_table td {
+	border-color: var(--evoro-linen) !important;
+}
+.woocommerce-checkout #payment,
+.woocommerce-checkout-payment {
+	background: var(--evoro-ivory) !important;
+	border-radius: 4px;
+}
+.woocommerce-checkout #payment ul.payment_methods li label {
+	font-weight: 600;
+	color: var(--evoro-ink);
+}
+.woocommerce-MyAccount-navigation ul li a {
+	color: var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	font-size: 12px;
+}
+.woocommerce-MyAccount-navigation ul li.is-active a,
+.woocommerce-MyAccount-navigation ul li a:hover {
+	color: var(--evoro-gold);
+}
+.woocommerce-message,
+.woocommerce-info {
+	border-top-color: var(--evoro-amber) !important;
+	background: var(--evoro-ivory) !important;
+	color: var(--evoro-ink) !important;
+}
+.woocommerce-message::before,
+.woocommerce-info::before {
+	color: var(--evoro-amber) !important;
+}
+.goldsmith-cart-goal-wrapper .goldsmith-progress-bar,
+.goldsmith-cart-goal .progress-bar {
+	background-color: var(--evoro-amber) !important;
+}
+
+/* ---------- FAQ accordions (native <details>) ---------- */
+.evoro-faq {
+	border-bottom: 1px solid var(--evoro-linen);
+	padding: 14px 0;
+}
+.evoro-faq summary {
+	cursor: pointer;
+	list-style: none;
+	font-weight: 600;
+	color: var(--evoro-ink);
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+}
+.evoro-faq summary::-webkit-details-marker { display: none; }
+.evoro-faq summary::after {
+	content: '+';
+	color: var(--evoro-gold);
+	font-size: 20px;
+	line-height: 1;
+}
+.evoro-faq[open] summary::after { content: '–'; }
+.evoro-faq p { margin: 10px 0 0; color: var(--evoro-ink); }
+.evoro-faq-section { scroll-margin-top: 90px; }
+
+/* ---------- Contact form (CF7) ---------- */
+.evoro-contact .wpcf7 label { display: block; font-weight: 600; margin-bottom: 14px; color: var(--evoro-ink); }
+.evoro-contact .wpcf7 input:not([type="submit"]),
+.evoro-contact .wpcf7 textarea {
+	width: 100%;
+	background: var(--evoro-ivory);
+	border: 1px solid var(--evoro-linen);
+	border-radius: 4px;
+	padding: 12px 14px;
+	margin-top: 6px;
+	font-family: var(--evoro-font-sans);
+}
+.evoro-contact .wpcf7 input[type="submit"] {
+	background: var(--evoro-amber);
+	color: var(--evoro-ink);
+	border: 0;
+	border-radius: 999px;
+	padding: 14px 32px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	font-size: 12px;
+}
+.evoro-contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Order tracking (inc/order-tracking.php) ---------- */
+/* Header: the truck icon after the cart, sized and coloured like the other header icons */
+.top-action-btn.evoro-track-btn,
+.top-action-btn.evoro-track-btn a {
+	display: flex;
+	align-items: center;
+	line-height: 0; /* no text line under the icon, so it centres on the other icons */
+}
+.top-action-btn.evoro-track-btn a {
+	color: var(--evoro-ink);
+	text-decoration: none;
+}
+/* The drawing fills its box (tight viewBox), so it is as tall as the other icons' drawings (about 17-19px);
+   a truck is wide, so the box is wider than theirs */
+.evoro-track-btn .evoro-track-icon { width: 23.5px; height: 17.5px; }
+header.goldsmith-header-default .evoro-track-btn:hover a,
+.evoro-track-btn a:focus-visible { color: var(--evoro-amber-ink); }
+.evoro-track-btn a:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 3px; }
+@media only screen and (max-width: 1280px) {
+	.goldsmith-header-mobile-top .evoro-track-btn .evoro-track-icon { width: 25.5px; height: 19px; }
+}
+
+/* The page: a narrow column with the form, then the order */
+.evoro-track {
+	max-width: 620px;
+	margin: 0 auto;
+	padding: 8px 0 24px;
+}
+.evoro-track .evoro-track__title {
+	margin: 0 0 12px;
+	font-family: var(--evoro-font-sans);
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--evoro-ink);
+}
+.evoro-track__intro { margin: 0 0 28px; font-size: 15px; }
+.evoro-track__form { display: flex; flex-direction: column; gap: 8px; }
+.evoro-track__form label {
+	margin: 8px 0 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--evoro-ink);
+}
+.evoro-track__form input[type="text"] {
+	height: 50px;
+	padding: 0 16px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 6px;
+	background: var(--evoro-white);
+	font-family: var(--evoro-font-sans);
+	font-size: 15px;
+	color: var(--evoro-ink);
+}
+.evoro-track__form input[type="text"]:focus {
+	border-color: var(--evoro-amber-ink);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(243, 173, 74, .25);
+}
+.evoro-track__form .evoro-track__btn {
+	width: 100%;
+	height: 50px;
+	margin-top: 18px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.evoro-track__message {
+	margin: 20px 0 0;
+	padding: 12px 14px;
+	border-left: 3px solid var(--evoro-amber);
+	background: var(--evoro-ivory);
+	font-size: 14px;
+}
+.evoro-track__result {
+	margin-top: 36px;
+	padding: 28px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 8px;
+	background: var(--evoro-white);
+}
+.evoro-track__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.evoro-track__result h2,
+.evoro-track__result h3 {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-weight: 700;
+	color: var(--evoro-ink);
+}
+.evoro-track__result h2 { font-size: 22px; }
+.evoro-track__result h3 { margin: 28px 0 12px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.evoro-track__status {
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--evoro-ivory);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-track__status--processing { background: var(--evoro-amber); }
+.evoro-track__status--completed { background: var(--evoro-navy); color: var(--evoro-ivory); }
+.evoro-track__date { margin: 6px 0 0; font-size: 13px; color: var(--evoro-slate); }
+.evoro-track__sentence { margin: 14px 0 0; }
+/* Progress: three dots on a line */
+.evoro-track__steps {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+.evoro-track__steps li {
+	position: relative;
+	padding-top: 26px;
+	font-size: 13px;
+	font-weight: 600;
+	text-align: center;
+	color: var(--evoro-slate);
+}
+.evoro-track__steps li::before { /* the line to the previous step */
+	content: "";
+	position: absolute;
+	top: 8px;
+	right: 50%;
+	width: 100%;
+	height: 2px;
+	background: var(--evoro-linen);
+}
+.evoro-track__steps li:first-child::before { display: none; }
+.evoro-track__dot {
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: calc(50% - 9px);
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--evoro-linen);
+	border-radius: 50%;
+	background: var(--evoro-white);
+}
+.evoro-track__steps li.is-done,
+.evoro-track__steps li.is-current { color: var(--evoro-ink); }
+.evoro-track__steps li.is-done::before,
+.evoro-track__steps li.is-current::before { background: var(--evoro-amber); }
+.evoro-track__steps li.is-done .evoro-track__dot,
+.evoro-track__steps li.is-current .evoro-track__dot { border-color: var(--evoro-amber); background: var(--evoro-amber); }
+.evoro-track__steps li.is-current .evoro-track__dot { box-shadow: 0 0 0 4px rgba(243, 173, 74, .3); }
+.evoro-track__notes,
+.evoro-track__items { margin: 0; padding: 0; list-style: none; }
+.evoro-track__notes li { padding: 10px 0; border-bottom: 1px solid var(--evoro-linen); }
+.evoro-track__notes time { display: block; font-size: 12px; color: var(--evoro-slate); }
+.evoro-track__notes p { margin: 4px 0 0; }
+.evoro-track__items li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--evoro-linen);
+}
+.evoro-track__items small { display: block; color: var(--evoro-slate); }
+.evoro-track__qty { color: var(--evoro-slate); }
+.evoro-track__total {
+	display: flex;
+	justify-content: space-between;
+	margin: 14px 0 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+@media (max-width: 767px) {
+	.evoro-track .evoro-track__title { font-size: 24px; }
+	.evoro-track__result { padding: 20px; }
+}
+/* Goldsmith's page content numbers and bullets lists: not these */
+.evoro-track .evoro-track__steps,
+.evoro-track .evoro-track__notes,
+.evoro-track .evoro-track__items {
+	margin-left: 0;
+	padding-left: 0;
+	list-style: none;
+}
+.evoro-track .evoro-track__steps > li,
+.evoro-track .evoro-track__notes > li,
+.evoro-track .evoro-track__items > li {
+	margin-left: 0;
+	padding-left: 0;
+	list-style: none;
+}
+.evoro-track .evoro-track__steps > li::marker,
+.evoro-track .evoro-track__notes > li::marker,
+.evoro-track .evoro-track__items > li::marker { content: none; }
+
+/* ---------- Product page fold-out sections (inc/product-page.php): Product information, Size guide, Delivery ---------- */
+.evoro-pinfo {
+	margin: 28px 0 0;
+	border-top: 1px solid var(--evoro-linen);
+}
+.evoro-pinfo__item { border-bottom: 1px solid var(--evoro-linen); }
+.evoro-pinfo__item > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 4px;
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.evoro-pinfo__item > summary::-webkit-details-marker { display: none; }
+.evoro-pinfo__item > summary::marker { content: none; }
+.evoro-pinfo__item > summary svg { flex: 0 0 auto; transition: transform .2s ease; }
+.evoro-pinfo__item[open] > summary svg { transform: rotate(180deg); }
+.evoro-pinfo__item > summary:hover { color: var(--evoro-amber-ink); }
+.evoro-pinfo__item > summary:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-pinfo__body {
+	padding: 0 4px 20px;
+	font-size: 14px;
+	line-height: 1.8;
+}
+.evoro-pinfo__body ul { margin: 0 0 12px; padding-left: 18px; list-style: disc; }
+.evoro-pinfo__body p:last-child { margin-bottom: 0; }
+/* The Size guide and Delivery templates are full Elementor sections: no extra page padding inside the panel */
+.evoro-pinfo__body .elementor-section,
+.evoro-pinfo__body .elementor-container,
+.evoro-pinfo__body .elementor-column > .elementor-widget-wrap {
+	padding: 0 !important;
+	max-width: none !important;
+}
+.evoro-pinfo__body table { width: 100%; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+	.evoro-pinfo__item > summary svg { transition: none; }
+}
+
+/* ---------- Product page Reviews and Q & A tabs (2026-12-07): centred under the page ----------
+   The tab names centred over the line; the content a centred column, its titles, messages, star picker and
+   buttons centred; text boxes stay full width with their text from the left. */
+.single-product .goldsmith-product-tabs-wrapper .goldsmith-product-tab-title {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px 32px;
+	text-align: center;
+}
+.single-product .goldsmith-product-tabs-wrapper .goldsmith-product-tab-title-item { margin: 0; }
+.single-product .goldsmith-product-tabs-wrapper .goldsmith-product-tabs-content {
+	max-width: 880px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.single-product .goldsmith-product-tabs-content .woocommerce-Reviews-title,
+.single-product .goldsmith-product-tabs-content .woocommerce-noreviews,
+.single-product .goldsmith-product-tabs-content .comment-reply-title,
+.single-product .goldsmith-product-tabs-content .comment-notes,
+.single-product .goldsmith-product-tabs-content .comment-form-rating,
+.single-product .goldsmith-product-tabs-content .form-submit,
+.single-product .goldsmith-product-tabs-content .cr-qna-list-empty {
+	display: block;
+	text-align: center;
+}
+.single-product .goldsmith-product-tabs-content .comment-form-rating .stars,
+.single-product .goldsmith-product-tabs-content .comment-form-rating .stars > span {
+	display: inline-flex;
+	justify-content: center;
+}
+.single-product .goldsmith-product-tabs-content .comment-form textarea,
+.single-product .goldsmith-product-tabs-content .comment-form input[type="text"],
+.single-product .goldsmith-product-tabs-content .comment-form input[type="email"] { text-align: left; }
+.single-product .goldsmith-product-tabs-content .cr-upload-local-images { margin-left: auto; margin-right: auto; }
+.single-product .goldsmith-product-tabs-content .cr-qna-block .cr-qna-search-block { justify-content: center; }
+.single-product .goldsmith-product-tabs-content .cr-qna-block .cr-review-form-nav { justify-content: center; gap: 24px; }
+
+/* ---------- Cart slide panel (inc/cart-panel.php) ---------- */
+/* Header: "My Cart" (or "My Wishlist") in place of the cart and wishlist icons */
+.evoro-cart-panel .panel-header { /* the title on the left, the close button on the right */
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+.evoro-cart-panel .panel-header .goldsmith-panel-close { order: 2; margin-left: auto; }
+.evoro-cart-panel .panel-header-actions { display: none !important; }
+.evoro-cart-panel .evoro-panel-title {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	line-height: 1.2;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-cart-panel .evoro-panel-title--wishlist { display: none; }
+.evoro-cart-panel:has(.wishlist-area.active) .evoro-panel-title--cart { display: none; }
+.evoro-cart-panel:has(.wishlist-area.active) .evoro-panel-title--wishlist { display: inline; }
+.evoro-cart-panel .goldsmith-panel-close:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+
+/* Layout: the panel is exactly the screen's height; the header and free-delivery bar stay at the top, the items
+   scroll, and the subtotal with the buttons stays at the bottom */
+.goldsmith-side-panel.evoro-cart-panel {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	height: 100dvh;
+	padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); /* Goldsmith's 50px left a blank strip; phones with a home bar get room for it */
+	overflow: hidden;
+}
+/* Logged in: Goldsmith starts the panel under the admin bar (32px; 46px on small screens), so it is that much
+   shorter, or its bottom (the buttons) would run off the screen */
+.admin-bar .goldsmith-side-panel.evoro-cart-panel {
+	height: calc(100vh - 32px);
+	height: calc(100dvh - 32px);
+}
+@media screen and (max-width: 782px) {
+	.admin-bar .goldsmith-side-panel.evoro-cart-panel {
+		height: calc(100vh - 46px);
+		height: calc(100dvh - 46px);
+	}
+}
+.evoro-cart-panel .cart-area .cart-content { padding-bottom: 0 !important; } /* Goldsmith adds 40px on desktop */
+.evoro-cart-panel > .panel-header,
+.evoro-cart-panel > .goldsmith-cart-goal-wrapper { flex: 0 0 auto; }
+.evoro-cart-panel > .panel-content {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+}
+.evoro-cart-panel .cart-area.panel-content-item.active {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	height: auto;
+}
+.evoro-cart-panel .cart-area .cart-content,
+.evoro-cart-panel .cart-area .minicart-panel,
+.evoro-cart-panel .cart-area .goldsmith-header-cart-details {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+	margin: 0;
+}
+.evoro-cart-panel .cart-area .woocommerce-mini-cart {
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-right: 6px;
+}
+.evoro-cart-panel .cart-area .header-cart-footer { /* Goldsmith's subtotal row draws the divider line above it */
+	flex: 0 0 auto;
+	margin-top: 0;
+	padding-top: 0;
+	background: var(--evoro-white);
+}
+/* Clear all: always showing (Goldsmith only revealed it on hover), pinned to the foot of the items list so it
+   stays in place while the items scroll under it */
+.evoro-cart-panel .woocommerce-mini-cart .goldsmith_clear_cart_button {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	height: auto;
+	margin: 0;
+	padding: 12px 0 10px;
+	opacity: 1;
+	background: var(--evoro-white);
+	color: var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	transition: color .2s ease;
+}
+.evoro-cart-panel .woocommerce-mini-cart .goldsmith_clear_cart_button:hover { color: var(--evoro-amber-ink); }
+.evoro-cart-panel .woocommerce-mini-cart .goldsmith_clear_cart_button:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-cart-panel .cart-area .woocommerce-mini-cart::-webkit-scrollbar { width: 4px; }
+.evoro-cart-panel .cart-area .woocommerce-mini-cart::-webkit-scrollbar-thumb { background: var(--evoro-linen); border-radius: 2px; }
+/* Clear all, asking first (assets/js/header.js): "Remove all items?  Yes, clear  Cancel", pinned like Clear all */
+.evoro-cart-panel .woocommerce-mini-cart .evoro-clear-confirm {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 10px 0;
+	background: var(--evoro-white);
+	font-family: var(--evoro-font-sans);
+	font-size: 13px;
+	color: var(--evoro-ink);
+}
+.evoro-clear-confirm__q { margin-right: auto; font-weight: 600; }
+.evoro-clear-confirm button {
+	height: 32px;
+	padding: 0 14px;
+	border-radius: 4px;
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.evoro-clear-confirm .evoro-clear-confirm__yes { border: 1px solid var(--evoro-navy); background: var(--evoro-navy); color: var(--evoro-ivory); }
+.evoro-clear-confirm .evoro-clear-confirm__yes:hover { background: var(--evoro-slate); border-color: var(--evoro-slate); }
+.evoro-clear-confirm .evoro-clear-confirm__no { border: 1px solid #C9BFB2; background: var(--evoro-white); color: var(--evoro-ink); }
+.evoro-clear-confirm .evoro-clear-confirm__no:hover { border-color: var(--evoro-ink); }
+.evoro-clear-confirm button:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-clear-confirm button:disabled { opacity: .5; cursor: default; }
+.evoro-cart-panel .woocommerce-mini-cart .goldsmith_clear_cart_button[hidden] { display: none !important; }
+
+/* ---------- Cart page (inc/cart-page.php; Goldsmith's cart templates) ---------- */
+.woocommerce-cart .goldsmith-cart-row { row-gap: 32px; }
+/* "Your bag (3 items)" and Continue shopping */
+.evoro-cart-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid var(--evoro-ink);
+}
+.evoro-cart-head .evoro-cart-head__title {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-cart-head__count { font-weight: 500; color: var(--evoro-slate); text-transform: none; letter-spacing: 0; }
+.evoro-cart-head__continue {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--evoro-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.evoro-cart-head__continue:hover { color: var(--evoro-amber-ink); }
+
+/* Items: photo, name, size and colour, price; quantity, line total, remove */
+.woocommerce-cart-form .goldsmith-cart-item.cart_item {
+	margin: 0;
+	padding: 20px 0;
+	border-top: 0 !important; /* Goldsmith draws a top line too: one line between items */
+	border-bottom: 1px solid var(--evoro-linen);
+}
+.woocommerce-cart-form .goldsmith-cart-item .product-thumbnail { flex: 0 0 auto; width: auto; max-width: none; }
+.woocommerce-cart-form .goldsmith-cart-item .product-thumbnail img {
+	display: block;
+	width: 96px !important;
+	height: 128px !important;
+	max-width: none;
+	object-fit: cover;
+	object-position: 50% 20%;
+	background: var(--evoro-linen);
+}
+.woocommerce-cart-form .goldsmith-cart-item .product-name { flex: 1 1 0; width: auto; min-width: 0; }
+.woocommerce-cart-form .goldsmith-cart-item .product-name > a {
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+	text-decoration: none;
+}
+.woocommerce-cart-form .goldsmith-cart-item .product-name > a:hover { color: var(--evoro-amber-ink); }
+.woocommerce-cart-form .goldsmith-cart-item dl.variation {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 6px;
+	margin: 6px 0 0 !important;
+	font-size: 13px;
+	color: var(--evoro-slate);
+}
+.woocommerce-cart-form .goldsmith-cart-item dl.variation dt { margin: 0; font-weight: 500; color: var(--evoro-slate); }
+.woocommerce-cart-form .goldsmith-cart-item dl.variation dd { margin: 0 8px 0 0; }
+.woocommerce-cart-form .goldsmith-cart-item dl.variation dd p { margin: 0; display: inline; }
+.woocommerce-cart-form .goldsmith-cart-item .product-price { margin-top: 6px; }
+.woocommerce-cart-form .goldsmith-cart-item .product-price .price,
+.woocommerce-cart-form .goldsmith-cart-item .product-price .price .amount { font-size: 13px !important; font-weight: 500 !important; color: var(--evoro-slate); }
+.woocommerce-cart-form .goldsmith-cart-item .cart-quantity { display: none; } /* "X 2": the quantity box says it */
+.woocommerce-cart-form .goldsmith-meta-right { justify-content: flex-end; flex-wrap: nowrap; }
+.woocommerce-cart-form .goldsmith-cart-item .product-subtotal,
+.woocommerce-cart-form .goldsmith-cart-item .product-subtotal .amount {
+	min-width: 96px;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: var(--evoro-ink);
+	text-align: right;
+}
+.woocommerce-cart-form .goldsmith-cart-item .product-remove a.remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	color: var(--evoro-ink);
+	opacity: 1;
+	transition: background-color .2s ease, color .2s ease;
+}
+.woocommerce-cart-form .goldsmith-cart-item .product-remove a.remove .goldsmith-svg-icon { width: 16px; height: 16px; color: inherit !important; fill: currentColor !important; opacity: 1; }
+.woocommerce-cart-form .goldsmith-cart-item .product-remove a.remove:hover { background: var(--evoro-ivory); color: var(--evoro-amber-ink); }
+.woocommerce-cart-form .goldsmith-cart-item .product-remove a.remove:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+
+/* Quantity: the same clear box as the product page, a little smaller, with square corners (2026-12-07) */
+.woocommerce-cart-form .quantity {
+	display: inline-flex;
+	align-items: stretch;
+	width: auto !important;
+	max-width: none !important;
+	height: 40px;
+	padding: 0 !important;
+	border: 1px solid #C9BFB2;
+	border-radius: 0;
+	overflow: hidden;
+	background: var(--evoro-white);
+}
+.woocommerce-cart-form .quantity .quantity-button {
+	position: relative;
+	top: auto;
+	left: auto;
+	right: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 36px;
+	width: 36px;
+	height: auto;
+	align-self: stretch;
+	color: var(--evoro-ink) !important;
+	background: var(--evoro-white);
+	cursor: pointer;
+}
+.woocommerce-cart-form .quantity .quantity-button:hover { background: var(--evoro-ivory); }
+.woocommerce-cart-form .quantity .quantity-button::before,
+.woocommerce-cart-form .quantity .quantity-button::after { background-color: var(--evoro-ink) !important; }
+.woocommerce-cart-form .quantity input.qty {
+	flex: 0 0 46px;
+	width: 46px;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0 !important;
+	border-left: 1px solid #C9BFB2 !important;
+	border-right: 1px solid #C9BFB2 !important;
+	border-radius: 0 !important;
+	background: var(--evoro-white) !important;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--evoro-ink);
+	text-align: center;
+}
+
+/* The cart slide panel's product photos: slightly rounded corners (2026-12-07) */
+.evoro-cart-panel .woocommerce-mini-cart-item .cart-item-details > .product-link { overflow: hidden; border-radius: 6px; }
+.evoro-cart-panel .woocommerce-mini-cart-item .cart-item-details > .product-link img { border-radius: 6px; }
+
+/* The cart slide panel's quantity box: square corners too */
+.evoro-cart-panel .quantity,
+.evoro-cart-panel .quantity .qty,
+.evoro-cart-panel .quantity .quantity-button { border-radius: 0 !important; }
+
+/* "You may also like" under the cart (inc/cart-page.php): its own full-width section after the items and the
+   order summary; one row of 5 cards on desktops; tablets and phones swipe the row sideways */
+.evoro-cart-suggestions { clear: both; display: block; width: 100%; max-width: none; }
+.woocommerce-cart .evoro-cart-suggestions .cross-sells { width: 100%; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--evoro-linen); }
+.woocommerce-cart .cross-sells .section-title-wrapper { margin-bottom: 24px; }
+.woocommerce-cart .cross-sells .section-title {
+	margin: 0;
+	font-family: var(--evoro-font-sans);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+@media (min-width: 992px) {
+	.woocommerce-cart .cross-sells .goldsmith-products.row > * { flex: 0 0 20%; max-width: 20%; }
+}
+@media (max-width: 991px) {
+	.woocommerce-cart .cross-sells .goldsmith-products.row {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+	.woocommerce-cart .cross-sells .goldsmith-products.row::-webkit-scrollbar { display: none; }
+	.woocommerce-cart .cross-sells .goldsmith-products.row > * { flex: 0 0 34%; max-width: 34%; scroll-snap-align: start; }
+}
+@media (max-width: 767px) {
+	.woocommerce-cart .evoro-cart-suggestions .cross-sells { margin-top: 40px; padding-top: 28px; }
+	.woocommerce-cart .cross-sells .section-title { font-size: 17px; }
+	.woocommerce-cart .cross-sells .goldsmith-products.row > * { flex-basis: 46%; max-width: 46%; }
+}
+
+/* Coupon */
+.woocommerce-cart-form .goldsmith-actions { padding: 24px 0 0; border: 0 !important; }
+.woocommerce-cart-form .goldsmith-actions .coupon .goldsmith-flex { gap: 10px; }
+.woocommerce-cart-form .goldsmith-actions #coupon_code {
+	flex: 1 1 auto;
+	max-width: 280px;
+	height: 46px !important;
+	padding: 0 14px;
+	border: 1px solid #C9BFB2 !important;
+	border-radius: 4px;
+	background: var(--evoro-white) !important;
+	font-size: 14px;
+	color: var(--evoro-ink);
+}
+.woocommerce-cart-form .goldsmith-actions #coupon_code:focus { border-color: var(--evoro-amber-ink) !important; outline: none; }
+.woocommerce-cart-form .goldsmith-actions .cart-apply-button {
+	height: 46px;
+	padding: 0 22px;
+	border: 1px solid var(--evoro-navy) !important;
+	border-radius: 4px;
+	background: var(--evoro-white) !important;
+	color: var(--evoro-ink) !important;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .1em;
+}
+.woocommerce-cart-form .goldsmith-actions .cart-apply-button:hover { background: var(--evoro-navy) !important; color: var(--evoro-ivory) !important; }
+
+/* Order summary */
+.woocommerce-cart .goldsmith-cart-totals {
+	padding: 28px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 8px;
+	background: var(--evoro-white);
+}
+@media (min-width: 992px) {
+	.woocommerce-cart .goldsmith-cart-row > .col-lg-4 > .goldsmith-cart-totals { position: sticky; top: calc(var(--evoro-header-bottom, 130px) + 16px); } /* just under the header (header.js) */
+}
+.woocommerce-cart .goldsmith-cart-totals .goldsmith-cart-total-title {
+	margin: 0 0 8px;
+	padding: 0 0 16px;
+	border-bottom: 1px solid var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.woocommerce-cart .goldsmith-cart-totals .goldsmith-cart-total,
+.woocommerce-cart .goldsmith-cart-totals .goldsmith-cart-discount,
+.woocommerce-cart .goldsmith-cart-totals .goldsmith-fee,
+.woocommerce-cart .goldsmith-cart-totals .goldsmith-tax-total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--evoro-linen);
+	font-size: 14px;
+	text-transform: none;
+	color: var(--evoro-ink);
+}
+.woocommerce-cart .goldsmith-cart-totals .cart-total-label { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.woocommerce-cart .goldsmith-cart-totals .cart-total-value,
+.woocommerce-cart .goldsmith-cart-totals .cart-total-value .amount { font-size: 14px !important; font-weight: 700 !important; }
+/* Delivery: no beige box; the method and the note under the label (Goldsmith keeps the Total row inside it) */
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-totals {
+	display: block;
+	margin: 0 !important;
+	padding: 14px 0 0 !important;
+	background: none !important;
+	font-size: 14px;
+	color: var(--evoro-ink);
+}
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-totals > div,
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-totals .order-total { padding-left: 0 !important; padding-right: 0 !important; } /* in line with Subtotal */
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-totals > div:first-child { font-weight: 500; margin-bottom: 4px; }
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-methods { margin: 0; padding: 0; list-style: none; font-weight: 700; }
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-totals p { margin: 4px 0 0; font-size: 12px; color: var(--evoro-slate); }
+/* No "Shipping to …" line: the address calculator is off in the cart (inc/cart-page.php); checkout asks for it */
+.woocommerce-cart .goldsmith-cart-totals .woocommerce-shipping-destination { display: none; }
+.woocommerce-cart .goldsmith-cart-totals .order-total {
+	margin-top: 14px;
+	padding: 16px 0 6px;
+	border-top: 1px solid var(--evoro-ink);
+	border-bottom: 0;
+}
+.woocommerce-cart .goldsmith-cart-totals .order-total .cart-total-label { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.woocommerce-cart .goldsmith-cart-totals .order-total .cart-total-value,
+.woocommerce-cart .goldsmith-cart-totals .order-total .cart-total-value .amount { font-size: 20px !important; }
+/* Checkout: the shop's amber pill, full width */
+.woocommerce-cart .goldsmith-wc-proceed-to-checkout { margin-top: 18px; }
+.woocommerce-cart .goldsmith-wc-proceed-to-checkout a.goldsmith-checkout-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 52px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--evoro-amber) !important;
+	color: var(--evoro-ink) !important;
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: background-color .2s ease;
+}
+.woocommerce-cart .goldsmith-wc-proceed-to-checkout a.goldsmith-checkout-button:hover { background: var(--evoro-gold) !important; }
+.woocommerce-cart .goldsmith-wc-proceed-to-checkout a.goldsmith-checkout-button:focus-visible { outline: 2px solid var(--evoro-ink); outline-offset: 3px; }
+/* Secure checkout and the payment logos */
+.evoro-cart-trust { margin-top: 18px; text-align: center; }
+.evoro-cart-trust__note {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 10px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--evoro-slate);
+}
+.evoro-cart-trust__logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.evoro-cart-trust__logos img {
+	width: 44px;
+	height: 28px;
+	padding: 3px;
+	object-fit: contain;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 4px;
+	background: var(--evoro-white);
+}
+
+/* Phones: the photo and words on top, then quantity, total and remove in one row */
+@media (max-width: 575px) {
+	.woocommerce-cart-form .goldsmith-cart-item .product-thumbnail img { width: 80px !important; height: 106px !important; }
+	.woocommerce-cart-form .goldsmith-meta-right { justify-content: space-between; margin-top: 12px; }
+	.woocommerce-cart-form .goldsmith-cart-item .product-subtotal { min-width: 0; }
+	.woocommerce-cart .goldsmith-cart-totals { padding: 20px; }
+	.woocommerce-cart-form .goldsmith-actions #coupon_code { max-width: none; }
+}
+@media (max-width: 991px) {
+	.woocommerce-cart .goldsmith-cart-row { row-gap: 0; }
+	.woocommerce-cart .goldsmith-cart-row > .col-lg-4 { margin-top: 32px; }
+	.woocommerce-cart .goldsmith-cart-row > .col-lg-4 > .goldsmith-cart-totals { margin-top: 0; }
+}
+
+/* ---------- Checkout (inc/checkout.php; woocommerce/checkout/ templates in this theme) ---------- */
+/* Two columns: details (Contact, Delivery, Shipping method, Payment method, Billing address, Pay Now) | the order */
+.evoro-checkout__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+	gap: 48px;
+	align-items: start;
+}
+@media (max-width: 991px) {
+	.evoro-checkout__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.evoro-checkout__summary { order: -1; } /* phones and tablets: the order first, then the details */
+}
+.evoro-checkout-top:empty { display: none; }
+.evoro-checkout-top .woocommerce-form-coupon-toggle .woocommerce-info,
+.evoro-checkout-top .woocommerce-form-login-toggle .woocommerce-info { margin: 0 0 16px; }
+
+/* Sections with a numbered heading */
+.evoro-checkout__section {
+	margin: 0 0 20px;
+	padding: 24px 28px 8px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 8px;
+	background: var(--evoro-white);
+}
+.evoro-checkout__section .evoro-checkout__title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	font-family: var(--evoro-font-sans);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-checkout__step {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 26px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+	font-size: 12px;
+	letter-spacing: 0;
+}
+.evoro-checkout__note { margin: 0 0 16px; font-size: 13px; color: var(--evoro-slate); }
+
+/* Fields: labels above, 48px boxes; pairs side by side (first | last) */
+.evoro-checkout .evoro-checkout__fields { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.evoro-checkout .evoro-checkout__fields .form-row { flex: 0 0 100%; width: 100%; margin: 0 0 16px; padding: 0; float: none; }
+.evoro-checkout .evoro-checkout__fields .form-row-first,
+.evoro-checkout .evoro-checkout__fields .form-row-last { flex: 0 0 calc(50% - 8px); width: calc(50% - 8px); }
+.evoro-checkout .form-row label {
+	display: block;
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--evoro-ink);
+}
+.evoro-checkout .form-row label .required { color: var(--evoro-amber-ink); text-decoration: none; }
+.evoro-checkout .form-row label .optional { font-weight: 400; color: var(--evoro-slate); }
+.woocommerce form.evoro-checkout .form-row input.input-text,
+.evoro-checkout .form-row .input-text,
+.evoro-checkout .form-row select,
+.evoro-checkout .form-row .select2-container .select2-selection--single { /* beats the site-wide ivory form fields */
+	width: 100%;
+	height: 48px !important;
+	padding: 0 14px;
+	border: 1px solid #C9BFB2 !important;
+	border-radius: 6px !important;
+	background: var(--evoro-white) !important;
+	font-family: var(--evoro-font-sans);
+	font-size: 14px;
+	color: var(--evoro-ink);
+	box-shadow: none;
+}
+.evoro-checkout .form-row .select2-container .select2-selection--single .select2-selection__rendered { line-height: 46px; padding-left: 0; }
+.evoro-checkout .form-row .select2-container .select2-selection--single .select2-selection__arrow { height: 46px; }
+.evoro-checkout .form-row .input-text:focus,
+.evoro-checkout .form-row select:focus { border-color: var(--evoro-amber-ink) !important; outline: none; box-shadow: 0 0 0 3px rgba(243, 173, 74, .25); }
+.evoro-checkout .form-row.woocommerce-invalid .input-text,
+.evoro-checkout .form-row.woocommerce-invalid select { border-color: #B3261E !important; }
+.evoro-checkout .form-row.woocommerce-validated .input-text { border-color: #C9BFB2 !important; }
+/* Country: one country (Sri Lanka) shows as plain text in a box */
+.evoro-checkout .form-row .woocommerce-input-wrapper > strong {
+	display: flex;
+	align-items: center;
+	height: 48px;
+	padding: 0 14px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 6px;
+	background: var(--evoro-ivory);
+	font-weight: 600;
+}
+
+/* Shipping method: Courier Shipping as a chosen card */
+.evoro-ship-list { margin: 0 0 16px !important; padding: 0 !important; list-style: none !important; }
+.evoro-ship-list > li { list-style: none !important; margin-left: 0; padding-left: 0; }
+.evoro-ship-list > li::marker { content: none; }
+.evoro-ship + .evoro-ship { margin-top: 10px; }
+.evoro-ship input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.evoro-ship label {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid #C9BFB2;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.evoro-ship.is-chosen label { border: 2px solid var(--evoro-ink); padding: 13px 15px; background: var(--evoro-ivory); }
+.evoro-ship input:focus-visible + label { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-ship__icon { display: flex; color: var(--evoro-ink); }
+.evoro-ship__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.evoro-ship__text strong { font-size: 14px; font-weight: 700; color: var(--evoro-ink); }
+.evoro-ship__text small { font-size: 12px; color: var(--evoro-slate); }
+.evoro-ship__price, .evoro-ship__price .amount { font-size: 14px; font-weight: 700; color: var(--evoro-ink); }
+
+/* Payment method: Cash on delivery (chosen), then Card, Koko and Mintpay greyed out "Coming soon" */
+.evoro-checkout #payment { background: none; border-radius: 0; }
+.evoro-checkout #payment ul.payment_methods { margin: 0 0 16px; padding: 0; border: 0; list-style: none; }
+.evoro-checkout #payment ul.payment_methods > li { margin: 0; padding: 0; list-style: none; }
+.evoro-checkout #payment ul.payment_methods > li + li { margin-top: 10px; }
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0;
+	padding: 14px 16px 14px 46px;
+	position: relative;
+	border: 1px solid #C9BFB2;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--evoro-ink);
+	cursor: pointer;
+}
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+}
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > label::before { /* the radio */
+	content: "";
+	position: absolute;
+	left: 16px;
+	top: 50%;
+	width: 18px;
+	height: 18px;
+	margin-top: -9px;
+	border: 2px solid #C9BFB2;
+	border-radius: 50%;
+	background: var(--evoro-white);
+}
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > input[type="radio"]:checked + label {
+	border: 2px solid var(--evoro-ink);
+	padding: 13px 15px 13px 45px;
+	background: var(--evoro-ivory);
+}
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > input[type="radio"]:checked + label::before {
+	left: 15px;
+	border-color: var(--evoro-ink);
+	background: radial-gradient(var(--evoro-ink) 0 4px, var(--evoro-white) 5px);
+}
+.evoro-checkout #payment ul.payment_methods > li.wc_payment_method > input[type="radio"]:focus-visible + label { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-checkout #payment ul.payment_methods > li .payment_box {
+	margin: 8px 0 0;
+	padding: 10px 14px;
+	border-radius: 6px;
+	background: var(--evoro-ivory);
+	font-size: 13px;
+	color: var(--evoro-ink);
+}
+.evoro-checkout #payment ul.payment_methods > li .payment_box::before { display: none; }
+.evoro-checkout #payment ul.payment_methods > li .payment_box p { margin: 0; }
+.evoro-checkout #payment ul.payment_methods > li.evoro-pm-soon > label { cursor: not-allowed; opacity: .55; background: #FAFAF8; }
+.evoro-pm__title { margin-right: auto; }
+.evoro-pm__soon {
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: var(--evoro-linen);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-pm__logos { display: flex; gap: 6px; flex-basis: 100%; }
+.evoro-pm__logos img { width: 40px; height: 26px; padding: 2px; object-fit: contain; border: 1px solid var(--evoro-linen); border-radius: 4px; background: var(--evoro-white); filter: grayscale(1); }
+
+/* Billing: the delivery address unless "Add another billing address" is ticked, which shows the fields (checkout.js) */
+.evoro-checkout .evoro-billing-note { margin: 0 0 12px; }
+.evoro-checkout .evoro-billing-note[hidden] { display: none; }
+
+/* Coupon box, under the order's totals */
+.evoro-coupon { margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--evoro-linen); }
+.evoro-coupon__label { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--evoro-ink); }
+.evoro-coupon__row { display: flex; gap: 8px; }
+.evoro-checkout .evoro-coupon #evoro_coupon_code {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 44px !important;
+	padding: 0 12px;
+	border: 1px solid #C9BFB2 !important;
+	border-radius: 6px !important;
+	background: var(--evoro-white) !important;
+	font-size: 14px;
+	color: var(--evoro-ink);
+}
+.evoro-checkout .evoro-coupon #evoro_coupon_code:focus { border-color: var(--evoro-amber-ink) !important; outline: none; box-shadow: 0 0 0 3px rgba(243, 173, 74, .25); }
+.evoro-coupon__apply {
+	flex: 0 0 auto;
+	height: 44px;
+	padding: 0 18px;
+	border: 1px solid var(--evoro-navy);
+	border-radius: 6px;
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+	font-family: var(--evoro-font-sans);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.evoro-coupon__apply:hover { background: var(--evoro-slate); border-color: var(--evoro-slate); }
+.evoro-coupon__apply:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+.evoro-coupon__apply:disabled { opacity: .6; cursor: default; }
+.evoro-coupon__message { margin: 8px 0 0; font-size: 12px; color: var(--evoro-ink); }
+.evoro-coupon__message:empty { display: none; }
+.evoro-coupon__message.is-error { color: #B3261E; }
+.evoro-review__row.cart-discount dd a.woocommerce-remove-coupon { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--evoro-slate); }
+.evoro-checkout .evoro-billing-same { margin: 0 0 16px; }
+.evoro-checkout .evoro-billing-same label,
+.evoro-checkout .evoro-billing-same label span { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 14px !important; font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; } /* Goldsmith capitalises checkbox labels */
+.evoro-checkout .evoro-billing-same input { width: 18px; height: 18px; margin: 0; accent-color: var(--evoro-navy); }
+.evoro-billing-fields[hidden] { display: none !important; }
+
+/* Pay Now */
+.evoro-place-order { margin: 8px 0 0; padding: 0; }
+.evoro-place-order .woocommerce-terms-and-conditions-wrapper { margin: 0 0 16px; font-size: 12px; color: var(--evoro-slate); }
+.evoro-checkout #place_order.evoro-pay-now {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 56px;
+	margin: 0;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--evoro-amber) !important;
+	color: var(--evoro-ink) !important;
+	font-family: var(--evoro-font-sans);
+	font-size: 15px !important;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color .2s ease;
+}
+.evoro-checkout #place_order.evoro-pay-now:hover { background: var(--evoro-gold) !important; }
+.evoro-checkout #place_order.evoro-pay-now:focus-visible { outline: 2px solid var(--evoro-ink); outline-offset: 3px; }
+
+/* The order (right): items with photo and quantity badge, then the totals; stays in view on wide screens */
+.evoro-checkout__summary-inner {
+	padding: 24px 24px 20px;
+	border: 1px solid var(--evoro-linen);
+	border-radius: 8px;
+	background: var(--evoro-ivory);
+}
+@media (min-width: 992px) {
+	.evoro-checkout__summary { position: sticky; top: calc(var(--evoro-header-bottom, 130px) + 16px); } /* just under the header (header.js) */
+}
+.evoro-checkout .evoro-checkout__summary-title,
+.evoro-checkout h2.evoro-checkout__summary-title,
+.evoro-checkout #order_review_heading.evoro-checkout__summary-title { /* sans, not the serif heading style (Goldsmith styles the id) */
+	margin: 0 0 16px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--evoro-ink);
+	font-family: var(--evoro-font-sans);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--evoro-ink);
+}
+.evoro-checkout #order_review { background: none; padding: 0; border: 0; }
+.evoro-review { margin: 0; border: 0; }
+.evoro-review__items { margin: 0; padding: 0; list-style: none; max-height: 420px; overflow-y: auto; }
+.evoro-review__item { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.evoro-review__item + .evoro-review__item { border-top: 1px solid var(--evoro-linen); }
+.evoro-review__photo { position: relative; flex: 0 0 64px; }
+.evoro-review__photo img { display: block; width: 64px !important; height: 85px !important; object-fit: cover; object-position: 50% 20%; border-radius: 4px; background: var(--evoro-linen); }
+.evoro-review__qty {
+	position: absolute;
+	top: -7px;
+	right: -7px;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	border-radius: 11px;
+	background: var(--evoro-navy);
+	color: var(--evoro-ivory);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 22px;
+	text-align: center;
+}
+.evoro-review__info { flex: 1 1 auto; min-width: 0; }
+.evoro-review__name { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--evoro-ink); }
+.evoro-review__info dl.variation { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 4px 0 0; font-size: 12px; color: var(--evoro-slate); }
+.evoro-review__info dl.variation dt { margin: 0; font-weight: 500; }
+.evoro-review__info dl.variation dd { margin: 0 8px 0 0; }
+.evoro-review__info dl.variation dd p { margin: 0; display: inline; }
+.evoro-review__total, .evoro-review__total .amount { font-size: 14px; font-weight: 700; color: var(--evoro-ink); white-space: nowrap; }
+.evoro-review__totals { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--evoro-linen); }
+.evoro-review__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; color: var(--evoro-ink); }
+.evoro-review__row dt { margin: 0; font-weight: 500; }
+.evoro-review__row dt small { display: block; font-size: 12px; font-weight: 400; color: var(--evoro-slate); }
+.evoro-review__row dd { margin: 0; font-weight: 700; }
+.evoro-review__row dd .amount { font-weight: 700; }
+.evoro-review__row.order-total { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--evoro-ink); font-size: 18px; }
+.evoro-review__row.order-total dt { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.evoro-review__row.order-total dd, .evoro-review__row.order-total dd .amount { font-size: 22px; }
+.evoro-review__row.order-total small.includes_tax { display: block; font-size: 11px; font-weight: 400; color: var(--evoro-slate); }
+
+@media (max-width: 575px) {
+	.evoro-checkout__section { padding: 20px 16px 4px; }
+	.evoro-checkout .evoro-checkout__fields .form-row-first,
+	.evoro-checkout .evoro-checkout__fields .form-row-last { flex-basis: 100%; width: 100%; }
+	.evoro-checkout__summary-inner { padding: 18px 16px 14px; }
+}
+
+/* ---------- Page width: every page's content runs to the same margins as the header (--evoro-gutter) ---------- */
+/* Goldsmith caps its .container at about 1580px and Elementor its boxed sections at 1560px, so on wide screens
+   (1920px) the content sat 170-250px in while the header sat 80px in. No caps: the gutter is the only margin. */
+.container,
+.container-xl,
+.container-xxl { max-width: none !important; }
+.elementor-section.elementor-section-boxed > .elementor-container { max-width: none !important; }
+
+/* ---------- Shop pages (inc/shop-page.php): no sidebar, the category cards on top, homepage-size product cards ---------- */
+/* Category cards: the homepage's round cards in one centred row; phones swipe sideways */
+.evoro-shop-cats { margin: 0 0 36px; }
+.evoro-shop-cats .evoro-shop-cats__list {
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin: 0;
+	padding: 4px 0 6px;
+	list-style: none;
+}
+.evoro-shop-cats .evoro-shop-cats__list > li.goldsmith-category-item {
+	flex: 0 0 120px;
+	width: 120px;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.evoro-shop-cats .goldsmith-category-item.is-current .goldsmith-category-thumb { box-shadow: 0 0 0 2px var(--evoro-ink); }
+.evoro-shop-cats .goldsmith-category-item.is-current .goldsmith-category-title { font-weight: 700; }
+@media (max-width: 767px) {
+	.evoro-shop-cats { margin: 0 0 24px; }
+	.evoro-shop-cats .evoro-shop-cats__list {
+		justify-content: flex-start;
+		gap: 16px;
+		padding: 4px 2px 6px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+	.evoro-shop-cats .evoro-shop-cats__list::-webkit-scrollbar { display: none; }
+	.evoro-shop-cats .evoro-shop-cats__list > li.goldsmith-category-item { flex-basis: 86px; width: 86px; scroll-snap-align: start; }
+}
+
+/* Product grid: the homepage's card size (5 a row from 1281px; 4, 3, 2 below via the row-cols classes) */
+@media (min-width: 1281px) {
+	.nt-shop-page .goldsmith-products-column .goldsmith-products.row > * {
+		flex: 0 0 20%;
+		max-width: 20%;
+	}
+}
+/* Goldsmith's column-switch icons: the grid is fixed now */
+.nt-shop-page .goldsmith-filter-column-select-area { display: none !important; }
+/* Phones: the shop's filter strip in the phone header (Filter, Show, Sort; shown on scroll) had a right half wider
+   than the strip, which stuck out 16px and let the whole page slide sideways: keep it inside the strip */
+@media (max-width: 1280px) {
+	.goldsmith-header-mobile-top .goldsmith-before-loop { min-width: 0; max-width: 100%; }
+	.goldsmith-header-mobile-top .goldsmith-before-loop .goldsmith-block-right { flex: 1 1 auto; min-width: 0; max-width: 100%; overflow: hidden; }
+}
+.goldsmith-header-bottom-bar .goldsmith-filter-column-select-area { display: none !important; }
+
+/* Page title bands (breadcrumb and title): always centred. Goldsmith centres Shop, Cart, Offers… but prints the
+   category pages' band without its centring wrapper, so Women, Men, Dresses… sat on the left. */
+.goldsmith-page-hero .goldsmith-page-hero-content { text-align: center; }
+.goldsmith-page-hero .goldsmith-page-hero-content .goldsmith-breadcrumb { justify-content: center; }
+
+/* ---------- Homepage pop-up ads (inc/home-popups.php, assets/js/home-popups.js) ---------- */
+.evoro-popups[hidden], .evoro-popup[hidden] { display: none !important; }
+.evoro-popup { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.evoro-popup__backdrop { position: absolute; inset: 0; background: rgba(27, 34, 54, .6); opacity: 0; transition: opacity .3s ease; cursor: pointer; }
+.evoro-popup__box {
+	position: relative;
+	width: min(560px, 100%);
+	max-height: calc(100vh - 40px);
+	border-radius: 12px;
+	overflow: hidden;
+	background: var(--evoro-white);
+	box-shadow: 0 24px 60px rgba(27, 34, 54, .35);
+	opacity: 0;
+	transform: translateY(16px) scale(.98);
+	transition: opacity .3s ease, transform .3s ease;
+}
+.evoro-popup.is-open .evoro-popup__backdrop { opacity: 1; }
+.evoro-popup.is-open .evoro-popup__box { opacity: 1; transform: none; }
+.evoro-popup .evoro-popup__img { display: block; width: 100%; height: auto; max-height: calc(100vh - 40px); object-fit: contain; }
+.evoro-popup__link { display: block; }
+.evoro-popup__link:focus-visible { outline: 3px solid var(--evoro-amber); outline-offset: -3px; }
+.evoro-popup__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--evoro-white);
+	color: var(--evoro-ink);
+	box-shadow: 0 2px 10px rgba(27, 34, 54, .25);
+	cursor: pointer;
+}
+.evoro-popup__close:hover { background: var(--evoro-ivory); }
+.evoro-popup__close:focus-visible { outline: 2px solid var(--evoro-amber-ink); outline-offset: 2px; }
+html.evoro-popup-open, html.evoro-popup-open body { overflow: hidden; } /* the page does not scroll behind it */
+@media (prefers-reduced-motion: reduce) {
+	.evoro-popup__backdrop, .evoro-popup__box { transition: none; }
+}

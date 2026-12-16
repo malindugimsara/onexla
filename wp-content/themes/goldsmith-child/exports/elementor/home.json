@@ -1,0 +1,813 @@
+{
+    "title": "Home",
+    "type": "page",
+    "template_type": "wp-page",
+    "_elementor_data": [
+        {
+            "id": "957cf62",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-1-hero",
+                "padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "layout": "full_width",
+                "gap": "no"
+            },
+            "elements": [
+                {
+                    "id": "9d2c4fc",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "4b0d5eb",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[evoro_hero]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "8954fa5",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-3-categories",
+                "padding": {
+                    "unit": "px",
+                    "top": "64",
+                    "right": "16",
+                    "bottom": "64",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "e504edc",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "d36f6af",
+                            "elType": "widget",
+                            "settings": {
+                                "large": 5,
+                                "desktop": 5,
+                                "laptop": 5,
+                                "tablet_extra": 4,
+                                "tablet": 3,
+                                "phone_extra": 2,
+                                "phone": 2,
+                                "type": "slider",
+                                "post_per_page": 6,
+                                "order": "ASC",
+                                "orderby": "id",
+                                "category_exclude": [
+                                    "68",
+                                    "70",
+                                    "71",
+                                    "72",
+                                    "16",
+                                    "42"
+                                ],
+                                "thumbnail_size": "medium_large",
+                                "cat_count": "no",
+                                "cat_desc": "no",
+                                "slide_item_space": 16,
+                                "autoplay": "no",
+                                "centermode": "no",
+                                "dots": "no",
+                                "speed": 500
+                            },
+                            "elements": [],
+                            "widgetType": "goldsmith-woo-category-grid"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4df9d20",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-4-new",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "16",
+                    "bottom": "64",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "801ce37",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "f568215",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "New <em class=\"evoro-accent\">Arrivals</em>",
+                                "header_size": "h2",
+                                "align": "center",
+                                "title_color": "#1B2236",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 34
+                                },
+                                "typography_font_weight": "700",
+                                "typography_line_height": {
+                                    "unit": "em",
+                                    "size": 1.15
+                                },
+                                "typography_font_size_mobile": {
+                                    "unit": "px",
+                                    "size": 24
+                                },
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1
+                                },
+                                "_css_classes": "evoro-home-title"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "8d6f0a7",
+                            "elType": "widget",
+                            "settings": {
+                                "scenario": "",
+                                "post_per_page": 8,
+                                "order": "DESC",
+                                "orderby": "date",
+                                "loop": "no",
+                                "autoplay": "no",
+                                "nav": "yes",
+                                "dots": "no",
+                                "space": 24,
+                                "speed": 600,
+                                "mditems": 4,
+                                "smitems": 3,
+                                "xsitems": 2
+                            },
+                            "elements": [],
+                            "widgetType": "goldsmith-woo-slider"
+                        },
+                        {
+                            "id": "2d0b526",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "View all new in",
+                                "link": {
+                                    "url": "http://localhost/evoro/shop/?evoro_new=1&orderby=date",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "center",
+                                "align_mobile": "center",
+                                "background_color": "#1B2236",
+                                "button_text_color": "#FCF3E7",
+                                "button_background_hover_color": "#3C425A",
+                                "hover_color": "#FCF3E7",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "text_padding": {
+                                    "unit": "px",
+                                    "top": "14",
+                                    "right": "30",
+                                    "bottom": "14",
+                                    "left": "30",
+                                    "isLinked": false
+                                },
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "typography_font_weight": "600",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1.5
+                                },
+                                "_margin": {
+                                    "unit": "px",
+                                    "top": "48",
+                                    "right": "0",
+                                    "bottom": "0",
+                                    "left": "0",
+                                    "isLinked": false
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "5cc3425",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-5-offers",
+                "padding": {
+                    "unit": "px",
+                    "top": "48",
+                    "right": "16",
+                    "bottom": "64",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "30b2986",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b07e671",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Hot <em class=\"evoro-accent\">Offers</em>",
+                                "header_size": "h2",
+                                "align": "center",
+                                "title_color": "#1B2236",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 34
+                                },
+                                "typography_font_weight": "700",
+                                "typography_line_height": {
+                                    "unit": "em",
+                                    "size": 1.15
+                                },
+                                "typography_font_size_mobile": {
+                                    "unit": "px",
+                                    "size": 24
+                                },
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1
+                                },
+                                "_css_classes": "evoro-home-title"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "8df4b28",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[evoro_home_offers]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "d6cb8a1",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "View all offers",
+                                "link": {
+                                    "url": "http://localhost/evoro/offers/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "center",
+                                "align_mobile": "center",
+                                "background_color": "#1B2236",
+                                "button_text_color": "#FCF3E7",
+                                "button_background_hover_color": "#3C425A",
+                                "hover_color": "#FCF3E7",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "text_padding": {
+                                    "unit": "px",
+                                    "top": "14",
+                                    "right": "30",
+                                    "bottom": "14",
+                                    "left": "30",
+                                    "isLinked": false
+                                },
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 13
+                                },
+                                "typography_font_weight": "600",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1.5
+                                },
+                                "_margin": {
+                                    "unit": "px",
+                                    "top": "48",
+                                    "right": "0",
+                                    "bottom": "0",
+                                    "left": "0",
+                                    "isLinked": false
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "3891a53",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-6-best",
+                "padding": {
+                    "unit": "px",
+                    "top": "64",
+                    "right": "16",
+                    "bottom": "64",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "9060f95",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "472e9c3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "<em class=\"evoro-accent\">Trending</em>",
+                                "header_size": "h2",
+                                "align": "center",
+                                "title_color": "#1B2236",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 34
+                                },
+                                "typography_font_weight": "700",
+                                "typography_line_height": {
+                                    "unit": "em",
+                                    "size": 1.15
+                                },
+                                "typography_font_size_mobile": {
+                                    "unit": "px",
+                                    "size": 24
+                                },
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1
+                                },
+                                "_css_classes": "evoro-home-title"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b2bdbd4",
+                            "elType": "widget",
+                            "settings": {
+                                "scenario": "best",
+                                "post_per_page": 8,
+                                "order": "DESC",
+                                "orderby": "date",
+                                "loop": "no",
+                                "autoplay": "no",
+                                "nav": "yes",
+                                "dots": "no",
+                                "space": 24,
+                                "speed": 600,
+                                "mditems": 4,
+                                "smitems": 3,
+                                "xsitems": 2
+                            },
+                            "elements": [],
+                            "widgetType": "goldsmith-woo-slider"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "457a1b3",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-5-dept evoro-home-dept-men",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "16",
+                    "bottom": "32",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "4553a33",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "c3945ff",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[evoro_home_department dept=\"men\" side=\"left\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "066cb82",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-5-dept evoro-home-dept-women",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "16",
+                    "bottom": "32",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "27c4da3",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "3cafd7d",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[evoro_home_department dept=\"women\" side=\"right\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "69ff0bf",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-5-dept evoro-home-dept-unisex",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "16",
+                    "bottom": "32",
+                    "left": "16",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "2363e5f",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "d51e416",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[evoro_home_department dept=\"unisex\" side=\"left\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "b4b77a6",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-8-reviews",
+                "padding": {
+                    "unit": "px",
+                    "top": "64",
+                    "right": "16",
+                    "bottom": "8",
+                    "left": "16",
+                    "isLinked": false
+                },
+                "background_background": "classic",
+                "background_color": "#FCF3E7"
+            },
+            "elements": [
+                {
+                    "id": "7baf191",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "6871f37",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Loved by <em class=\"evoro-accent\">Evoro</em> customers",
+                                "header_size": "h2",
+                                "align": "center",
+                                "title_color": "#1B2236",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 34
+                                },
+                                "typography_font_weight": "700",
+                                "typography_line_height": {
+                                    "unit": "em",
+                                    "size": 1.15
+                                },
+                                "typography_font_size_mobile": {
+                                    "unit": "px",
+                                    "size": 24
+                                },
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1
+                                },
+                                "_css_classes": "evoro-home-title"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "7ca2143",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-8-reviews evoro-reviews",
+                "padding": {
+                    "unit": "px",
+                    "top": "8",
+                    "right": "16",
+                    "bottom": "64",
+                    "left": "16",
+                    "isLinked": false
+                },
+                "background_background": "classic",
+                "background_color": "#FCF3E7"
+            },
+            "elements": [
+                {
+                    "id": "737b58e",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "a68a6f3",
+                            "elType": "widget",
+                            "settings": {
+                                "type": "2",
+                                "alignment": "left",
+                                "ntag": "h3",
+                                "loop": "yes",
+                                "autoplay": "yes",
+                                "dots": "yes",
+                                "centermode": "no",
+                                "speed": 600,
+                                "mditems": 3,
+                                "smitems": 2,
+                                "xsitems": 1,
+                                "items": [
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Colombo",
+                                        "text": "“The fit is perfect and the fabric feels so light. Already ordered a second colour.”",
+                                        "_id": "b1fb682"
+                                    },
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Kandy",
+                                        "text": "“Fast delivery and the Koko instalments made it easy. Lovely quality for the price.”",
+                                        "_id": "6ec5fbc"
+                                    },
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Galle",
+                                        "text": "“Got the top and the skirt together with the bundle offer. Looks exactly like the photos.”",
+                                        "_id": "4a31107"
+                                    },
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Negombo",
+                                        "text": "Soft fabric and the colours are exactly as shown. My go-to shop for work outfits.",
+                                        "_id": "0dfbe3a"
+                                    },
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Matara",
+                                        "text": "Ordered on Monday, wore it on Wednesday. Easy returns too, though I didn't need them.",
+                                        "_id": "4eed1fe"
+                                    },
+                                    {
+                                        "name": "Placeholder review",
+                                        "pos": "Jaffna",
+                                        "text": "The kurta set fits so well. Already sent the link to my sisters.",
+                                        "_id": "56e5637"
+                                    }
+                                ]
+                            },
+                            "elements": [],
+                            "widgetType": "goldsmith-testimonials"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c166e5d",
+            "elType": "section",
+            "settings": {
+                "css_classes": "evoro-home-9-newsletter evoro-newsletter",
+                "padding": {
+                    "unit": "px",
+                    "top": "56",
+                    "right": "16",
+                    "bottom": "56",
+                    "left": "16",
+                    "isLinked": false
+                },
+                "background_background": "classic",
+                "background_color": "#FCF3E7"
+            },
+            "elements": [
+                {
+                    "id": "50faeee",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "a9675c3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Join the <em class=\"evoro-accent\">Evoro</em> list",
+                                "header_size": "h2",
+                                "align": "center",
+                                "title_color": "#1B2236",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 34
+                                },
+                                "typography_font_weight": "700",
+                                "typography_line_height": {
+                                    "unit": "em",
+                                    "size": 1.15
+                                },
+                                "typography_font_size_mobile": {
+                                    "unit": "px",
+                                    "size": 24
+                                },
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 1
+                                },
+                                "_css_classes": "evoro-home-title"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "3fa3180",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "New drops and members-only offers, straight to your inbox",
+                                "header_size": "p",
+                                "align": "center",
+                                "title_color": "#3C425A",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Montserrat",
+                                "typography_font_size": {
+                                    "unit": "px",
+                                    "size": 12
+                                },
+                                "typography_font_weight": "500",
+                                "typography_text_transform": "uppercase",
+                                "typography_letter_spacing": {
+                                    "unit": "px",
+                                    "size": 2
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "50fdccc",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[mailpoet_form id=\"1\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ]
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "_elementor_page_settings": {}
+}
