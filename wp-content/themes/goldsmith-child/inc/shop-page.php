@@ -5,8 +5,8 @@
  * 4 on laptops, 3 on tablets, 2 on phones). Goldsmith's own layout filters do the work; styling in brand.css.
  */
 
-/** The categories in the strip, in order: the homepage's six. */
-const EVORO_SHOP_CATEGORY_SLUGS = [ 'women-tops', 'women-dresses', 'women-skirts', 'women-pants', 'men', 'unisex' ];
+/** The categories in the strip, in order: the homepage's six ONEXLA categories. */
+const EVORO_SHOP_CATEGORY_SLUGS = [ 'hetxa-erp', 'pos-terminals', 'receipt-printers', 'barcode-scanners', 'cash-drawers', 'pos-bundles' ];
 
 /** No sidebar (price, size and colour filters) on any shop page. */
 add_filter( 'goldsmith_shop_layout', fn() => 'no-sidebar' );

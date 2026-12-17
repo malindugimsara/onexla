@@ -86,21 +86,11 @@ function evoro_elementor_template_html( int $id ): string {
 	return (string) \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $id, true );
 }
 
-/**
- * The product's size guide template: its own (the product's Size guide setting), else for anything in Women (or a
- * sub-category) the women's UK chart (tools/setup-women-uk-sizes.php, 2026-12-07), else the shop's size guide.
- */
+/** The product's warranty/spec guide template (Goldsmith's template slot). */
 function evoro_product_size_guide_id( WC_Product $product ): int {
 	$own = absint( get_post_meta( $product->get_id(), 'goldsmith_product_size_guide', true ) );
 	if ( $own ) {
 		return $own;
-	}
-	$women = absint( get_option( 'evoro_women_size_guide', 0 ) );
-	$term  = $women && 'publish' === get_post_status( $women ) ? get_term_by( 'slug', 'women', 'product_cat' ) : null;
-	foreach ( $term ? $product->get_category_ids() : [] as $cat ) {
-		if ( (int) $cat === (int) $term->term_id || term_is_ancestor_of( $term, (int) $cat, 'product_cat' ) ) {
-			return $women;
-		}
 	}
 	return absint( function_exists( 'goldsmith_settings' ) ? goldsmith_settings( 'single_shop_size_guide_template', 0 ) : 0 );
 }
@@ -112,9 +102,9 @@ function evoro_product_info_sections( WC_Product $product ): array {
 	$guide = evoro_product_size_guide_id( $product );
 	$deliv = absint( function_exists( 'goldsmith_settings' ) ? goldsmith_settings( 'single_shop_delivery_template', 0 ) : 0 );
 	$all   = [
-		[ 'id' => 'info', 'title' => 'Product information', 'html' => '' !== $about ? (string) apply_filters( 'the_content', $about ) : '' ],
-		[ 'id' => 'size', 'title' => 'Size guide', 'html' => evoro_elementor_template_html( $guide ) ],
-		[ 'id' => 'delivery', 'title' => 'Delivery information', 'html' => evoro_elementor_template_html( $deliv ) ],
+		[ 'id' => 'info', 'title' => 'Product specifications & overview', 'html' => '' !== $about ? (string) apply_filters( 'the_content', $about ) : '' ],
+		[ 'id' => 'size', 'title' => 'Warranty & technical support', 'html' => evoro_elementor_template_html( $guide ) ],
+		[ 'id' => 'delivery', 'title' => 'Delivery & installation', 'html' => evoro_elementor_template_html( $deliv ) ],
 	];
 	return array_values( array_filter( $all, fn( $s ) => '' !== trim( wp_strip_all_tags( $s['html'], true ) ) || str_contains( $s['html'], '<table' ) ) );
 }
@@ -134,6 +124,18 @@ function evoro_product_info_html( WC_Product $product ): string {
 	}
 	return $out . '</div>';
 }
+
+add_action( 'woocommerce_single_product_summary', function (): void {
+	global $product;
+	if ( $product instanceof WC_Product ) {
+		$demo_url = add_query_arg( 'product', rawurlencode( $product->get_name() ), home_url( '/contact/' ) ) . '#demo';
+		$is_erp   = has_term( 'hetxa-erp', 'product_cat', $product->get_id() );
+		$label    = $is_erp ? 'Book a Free HETXA ERP Live Demo' : 'Request Bulk Quote / Technical Demo';
+		echo '<div class="goldsmith-summary-item onexla-product-demo">'
+			. '<a class="onexla-demo-cta" href="' . esc_url( $demo_url ) . '">' . esc_html( $label ) . ' &rarr;</a>'
+			. '</div>';
+	}
+}, 32 );
 
 add_action( 'woocommerce_single_product_summary', function (): void {
 	global $product;

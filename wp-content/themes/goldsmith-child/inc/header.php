@@ -48,9 +48,9 @@ function evoro_parse_header_messages( string $raw ): array {
 /** The starting messages (also the Customizer default). Links are site paths; see evoro_resolve_site_link(). */
 function evoro_default_header_messages(): string {
 	return implode( "\n", [
-		'Buy now, pay later with Koko',
-		'Island-wide delivery',
-		'Mix & match: any 5 pieces, 20% off | /offers/',
+		'HETXA ERP System — Cloud & On-Premise Business Management | /product-category/hetxa-erp/',
+		'Island-Wide POS Hardware Delivery & On-Site Setup | /shop/',
+		'Book a Free Live Demo of HETXA ERP Today | /contact/#demo',
 	] );
 }
 
@@ -87,7 +87,7 @@ function evoro_message_bar_html( array $messages ): string {
 		. '</div>';
 }
 
-/** Above Goldsmith's header (desktop and phones); the rotation script only loads when there is something to rotate. */
+/** Above Goldsmith's header (desktop and phones); disabled per user request. */
 function evoro_print_message_bar(): void {
 	$messages = evoro_header_messages();
 	if ( count( $messages ) > 1 ) {
@@ -96,11 +96,10 @@ function evoro_print_message_bar(): void {
 	}
 	echo evoro_message_bar_html( $messages ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in evoro_message_bar_html()
 }
-add_action( 'goldsmith_theme_header_before', 'evoro_print_message_bar', 5 );
 
 function evoro_header_customizer( WP_Customize_Manager $wp_customize ): void {
 	$wp_customize->add_section( 'evoro_header', [
-		'title'    => 'Evoro header',
+		'title'    => 'ONEXLA header',
 		'priority' => 30,
 	] );
 	$wp_customize->add_setting( EVORO_MESSAGES_MOD, [
@@ -125,7 +124,7 @@ add_action( 'customize_register', 'evoro_header_customizer' );
 function evoro_header_search_html(): string {
 	return '<form role="search" method="get" class="evoro-search" action="' . esc_url( home_url( '/' ) ) . '">'
 		. '<label class="screen-reader-text" for="evoro-search-q">Search products</label>'
-		. '<input type="search" id="evoro-search-q" class="evoro-search__input" name="s" value="' . esc_attr( get_search_query( false ) ) . '" placeholder="Search dresses, tops, kurtas…">'
+		. '<input type="search" id="evoro-search-q" class="evoro-search__input" name="s" value="' . esc_attr( get_search_query( false ) ) . '" placeholder="Search HETXA ERP, POS terminals, printers, scanners…">'
 		. '<input type="hidden" name="post_type" value="product">'
 		. '<button type="submit" class="evoro-search__btn" aria-label="Search">' . ( function_exists( 'goldsmith_svg_lists' ) ? goldsmith_svg_lists( 'search', 'goldsmith-svg-icon' ) : '' ) . '</button>'
 		. '</form>';

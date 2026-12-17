@@ -12,9 +12,9 @@
 const EVORO_DEPT_MOD_PREFIX = 'evoro_dept_';
 const EVORO_DEPT_PRODUCTS   = 10;
 const EVORO_DEPARTMENTS     = [
-	'men'    => [ 'name' => 'Men', 'title' => "Men's Collection", 'side' => 'left' ],
-	'women'  => [ 'name' => 'Women', 'title' => "Women's Collection", 'side' => 'right' ],
-	'unisex' => [ 'name' => 'Unisex', 'title' => 'Unisex Collection', 'side' => 'left' ],
+	'hetxa-erp'       => [ 'name' => 'HETXA ERP', 'title' => 'HETXA ERP System', 'side' => 'left', 'cta' => 'Explore HETXA ERP' ],
+	'pos-terminals'   => [ 'name' => 'POS Terminals', 'title' => 'Touchscreen POS Terminals', 'side' => 'right', 'cta' => 'Shop POS Terminals' ],
+	'pos-peripherals' => [ 'name' => 'POS Peripherals', 'title' => 'Printers, Scanners & Drawers', 'side' => 'left', 'cta' => 'Shop Peripherals' ],
 ];
 
 /** The banner photo: the Customizer's, else the category's own image, else the first product's photo, else 0. */
@@ -113,7 +113,7 @@ function evoro_home_department_html( string $dept, string $side = '' ): string {
 		. '<span class="evoro-dept__text">'
 		. ( '' !== $eyebrow ? '<span class="evoro-dept__eyebrow">' . esc_html( $eyebrow ) . '</span>' : '' )
 		. '<h2 class="evoro-dept__title" id="evoro-dept-' . esc_attr( $dept ) . '">' . esc_html( $info['title'] ) . '</h2>'
-		. '<span class="evoro-dept__cta">Shop ' . esc_html( $info['name'] ) . ' ' . $arrow . '</span>'
+		. '<span class="evoro-dept__cta">' . esc_html( $info['cta'] ?? ( 'Shop ' . $info['name'] ) ) . ' ' . $arrow . '</span>'
 		. '</span></a>';
 
 	return '<section class="evoro-dept evoro-dept--' . esc_attr( $dept ) . ' evoro-dept--banner-' . esc_attr( $side ) . ( $image ? '' : ' evoro-dept--no-photo' ) . '" aria-labelledby="evoro-dept-' . esc_attr( $dept ) . '">'
@@ -133,7 +133,7 @@ function evoro_home_departments_customizer( WP_Customize_Manager $wp_customize )
 	$wp_customize->add_section( 'evoro_home_departments', [
 		'title'       => 'Homepage departments',
 		'priority'    => 32,
-		'description' => 'The Men, Women and Unisex sections after Trending: a tall banner beside the newest products. Tall (portrait) photos work best, at least 900px wide and 1200px tall. Without a photo the banner uses the category\'s own image, or else the newest product\'s photo.',
+		'description' => 'The HETXA ERP, POS Terminals and POS Peripherals sections: a tall banner beside the newest products. Tall (portrait) photos work best, at least 900px wide and 1200px tall. Without a photo the banner uses the category\'s own image, or else the newest product\'s photo.',
 	] );
 	foreach ( EVORO_DEPARTMENTS as $dept => $info ) {
 		$wp_customize->add_setting( EVORO_DEPT_MOD_PREFIX . $dept . '_image', [ 'type' => 'theme_mod', 'default' => 0, 'sanitize_callback' => 'absint', 'transport' => 'refresh' ] );

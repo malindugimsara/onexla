@@ -8,11 +8,13 @@
  */
 
 const EVORO_INSTALMENT_PARTS   = 3;
+const ONEXLA_BNPL_SURCHARGE    = 0.10; // +10% added to total price before dividing into 3 instalments for Koko & Mintpay
 const EVORO_MINTPAY_CASHBACK   = 'evoro_mintpay_cashback';
-const EVORO_MINTPAY_CASHBACK_D = 6;
+const EVORO_MINTPAY_CASHBACK_D = 0;
 
 function evoro_instalment_amount( float $price, int $parts = EVORO_INSTALMENT_PARTS ): int {
-	return (int) round( $price / max( 1, $parts ) );
+	$with_fee = $price * ( 1 + ONEXLA_BNPL_SURCHARGE );
+	return (int) round( $with_fee / max( 1, $parts ) );
 }
 
 /** A provider's cashback percent (0 = none): Mintpay's comes from the Customizer. */
@@ -108,11 +110,25 @@ function evoro_instalment_suppressed( ?bool $set = null ): bool {
 add_action( 'goldsmith_before_wp_footer', fn() => evoro_instalment_suppressed( true ), 9 );
 add_action( 'goldsmith_before_wp_footer', fn() => evoro_instalment_suppressed( false ), 11 );
 
-/** Shop cards (and Goldsmith/Elementor product widgets): right after the loop price template. */
+/** Prevent Paykoko plugin from injecting unadjusted "OR 3 X ... WITH KOKO" text; ONEXLA prints the +10% BNPL calculation with Mintpay & Koko logos. */
+add_filter( 'koko_price_breakdown_display', '__return_zero', 20 );
+
+/** Shop cards: prominent 3-instalment amount (+10% split by 3) with Mintpay & Koko logos. */
 function evoro_instalment_after_loop_price( string $template_name ): void {
 	global $product;
-	if ( 'loop/price.php' === $template_name && $product instanceof WC_Product && ! evoro_instalment_suppressed() ) {
-		echo evoro_instalment_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts
+	if ( 'loop/price.php' !== $template_name || ! $product instanceof WC_Product || evoro_instalment_suppressed() ) {
+		return;
+	}
+	$price = $product->is_type( 'variable' ) ? (float) $product->get_variation_price( 'min', true ) : (float) $product->get_price();
+	if ( $price >= 1000 && $product->is_in_stock() ) {
+		$part  = wc_price( evoro_instalment_amount( $price ) );
+		$logos = evoro_instalment_logo_html( 'Mintpay' ) . ' ' . evoro_instalment_logo_html( 'Koko' );
+		echo '<div class="onexla-card__bnpl">'
+			. '<span class="onexla-card__bnpl-amt">3 &times; ' . $part . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput -- wc_price is escaped
+			. '<span class="onexla-card__bnpl-logos">' . $logos . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in evoro_instalment_logo_html
+			. '</div>';
+	} else {
+		echo '<div class="onexla-card__meta onexla-card__meta--stock">' . ( $product->is_in_stock() ? 'In Stock &middot; Ready to Ship' : 'Out of Stock' ) . '</div>';
 	}
 }
 add_action( 'woocommerce_after_template_part', 'evoro_instalment_after_loop_price', 10, 1 );

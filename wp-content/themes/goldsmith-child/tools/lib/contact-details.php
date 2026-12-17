@@ -1,19 +1,18 @@
 <?php
 /**
- * Evoro's contact details, in one place for the footer (tools/lib/footer.php) and the Contact page
- * (tools/lib/pages.php). Given by the client on 2026-11-25.
+ * ONEXLA contact details, shared by the footer and Contact page.
  */
 
 /** @return array{address: string, maps: string, office: string, mobile: string, tel: string, whatsapp: string, email: string} */
 function evoro_contact_details(): array {
-	$address = 'No. 76/6, Jayamawatha, Maps, Piliyandala';
+	$address = '140/1, Moratuwa Road, Piliyandala';
 	return [
 		'address'  => $address,
 		'maps'     => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $address . ', Sri Lanka' ),
-		'office'   => '076 864 5760',
-		'mobile'   => '076 864 5760',
-		'tel'      => 'tel:+94768645760',
-		'whatsapp' => 'https://wa.me/94768645760',
-		'email'    => 'info@evoro.lk',
+		'office'   => '0112 617 664',
+		'mobile'   => '077 434 1227',
+		'tel'      => 'tel:+94774341227',
+		'whatsapp' => 'https://wa.me/94774341227?text=' . rawurlencode( 'Hello ONEXLA, I would like to inquire about HETXA ERP / POS devices.' ),
+		'email'    => 'info@onexla.com',
 	];
 }

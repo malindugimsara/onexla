@@ -43,7 +43,7 @@ function evoro_offers_shortcode(): string {
 	$offers = function_exists( 'evoro_current_offers' ) ? evoro_current_offers() : [];
 	if ( ! $offers ) {
 		return '<div class="evoro-offers">'
-			. evoro_offer_band_html( 'Current offers', 'Mix & match deals and markdowns, updated every week.' )
+			. evoro_offer_band_html( 'Current offers', 'Special POS hardware bundles and HETXA ERP launch offers.' )
 			. do_shortcode( '[products on_sale="true" limit="12" columns="5" cache="false"]' )
 			. '</div>';
 	}

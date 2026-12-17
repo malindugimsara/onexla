@@ -20,14 +20,32 @@ function evoro_enqueue_brand(): void {
 		[ 'goldsmith-main-style' ],
 		(string) filemtime( $file )
 	);
+
+	$fb_file = get_stylesheet_directory() . '/assets/js/onexla-feedback.js';
+	if ( file_exists( $fb_file ) ) {
+		wp_enqueue_script(
+			'onexla-feedback',
+			get_stylesheet_directory_uri() . '/assets/js/onexla-feedback.js',
+			[ 'jquery' ],
+			(string) filemtime( $fb_file ),
+			true
+		);
+		$wish_page = get_page_by_path( 'wishlist' );
+		wp_localize_script( 'onexla-feedback', 'onexlaFeedback', [
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'shopUrl'     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ),
+			'cartUrl'     => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' ),
+			'wishlistUrl' => $wish_page ? (string) get_permalink( $wish_page ) : home_url( '/wishlist/' ),
+		] );
+	}
 }
 // Priority 20: after Goldsmith registers its own styles at the default priority.
 add_action( 'wp_enqueue_scripts', 'evoro_enqueue_brand', 20 );
 
-/** Preload the two most used fonts so text doesn't flash in a fallback face. */
+/** Preload our primary variable font so text doesn't flash in a fallback face. */
 function evoro_preload_fonts(): void {
 	$base = get_stylesheet_directory_uri() . '/assets/fonts/';
-	foreach ( [ 'montserrat.woff2', 'cormorant-garamond.woff2' ] as $font ) {
+	foreach ( [ 'montserrat.woff2' ] as $font ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $base . $font ) );
 	}
 }

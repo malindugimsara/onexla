@@ -14,7 +14,7 @@ function evoro_cart_heading_html(): string {
 	$count = WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
 	$shop  = (string) apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) );
 	return '<div class="evoro-cart-head">'
-		. '<h2 class="evoro-cart-head__title">Your bag <span class="evoro-cart-head__count">(' . esc_html( sprintf( _n( '%d item', '%d items', $count, 'evoro' ), $count ) ) . ')</span></h2>'
+		. '<h2 class="evoro-cart-head__title">Your cart <span class="evoro-cart-head__count">(' . esc_html( sprintf( _n( '%d item', '%d items', $count, 'onexla' ), $count ) ) . ')</span></h2>'
 		. '<a class="evoro-cart-head__continue" href="' . esc_url( $shop ) . '">'
 		. '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 		. 'Continue shopping</a>'

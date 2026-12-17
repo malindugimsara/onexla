@@ -219,8 +219,9 @@ function koko_display_price_breakdown( $default_price, $product ) {
 
 	$currency_symbol = get_woocommerce_currency_symbol();
 
-	if ( null !== wc_get_product() ) {
-		$product = wc_get_product();
+	$global_product = wc_get_product();
+	if ( is_object( $global_product ) ) {
+		$product = $global_product;
 	}
 
 	$display = apply_filters( 'koko_price_breakdown_display', 1, $product );
@@ -228,7 +229,7 @@ function koko_display_price_breakdown( $default_price, $product ) {
 		return $default_price;
 	}
 
-	if ( null !== $product ) {
+	if ( is_object( $product ) ) {
 		$product_type = strtolower( substr( get_class( $product ), strrpos( get_class( $product ), '_' ) + 1 ) );
 	} else {
 		$product_type = '';

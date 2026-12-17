@@ -40,7 +40,7 @@ function evoro_home_popups_html( array $popups ): string {
 		$srcset = (string) wp_get_attachment_image_srcset( $p['id'], 'large' );
 		$meta   = wp_get_attachment_metadata( $p['id'] );
 		$alt    = trim( (string) get_post_meta( $p['id'], '_wp_attachment_image_alt', true ) );
-		$img    = '<img class="evoro-popup__img" alt="' . esc_attr( '' !== $alt ? $alt : 'Evoro offer' ) . '" data-src="' . esc_url( $src ) . '"'
+		$img    = '<img class="evoro-popup__img" alt="' . esc_attr( '' !== $alt ? $alt : 'ONEXLA offer' ) . '" data-src="' . esc_url( $src ) . '"'
 			. ( '' !== $srcset ? ' data-srcset="' . esc_attr( $srcset ) . '" sizes="(max-width: 600px) 90vw, 560px"' : '' )
 			. ( ! empty( $meta['width'] ) ? ' width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"' : '' ) . '>';
 		$link   = '' !== trim( $p['link'] ) ? evoro_resolve_site_link( $p['link'] ) : '';

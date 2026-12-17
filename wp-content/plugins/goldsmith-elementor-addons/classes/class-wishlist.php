@@ -381,8 +381,24 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
                     $return['notice'] = esc_html__( 'Please log in to use the wishlist!', 'goldsmith-core' );
                     $return['value']  = esc_html__( 'Please log in to use the wishlist!', 'goldsmith-core' );
                 } else {
-                    $products = get_option( 'goldsmith_wishlist_' . $key ) ? get_option( 'goldsmith_wishlist_' . $key ) : array();
+                    $raw_products = get_option( 'goldsmith_wishlist_' . $key );
+                    $products     = is_array( $raw_products ) ? $raw_products : array();
+                    foreach ( array_keys( $products ) as $pid ) {
+                        if ( ! wc_get_product( $pid ) ) {
+                            unset( $products[ $pid ] );
+                        }
+                    }
                     $product  = wc_get_product( $product_id );
+                    if ( ! $product ) {
+                        update_option( 'goldsmith_wishlist_' . $key, $products );
+                        $return['status'] = 0;
+                        $return['count']  = count( $products );
+                        $return['ids']    = array_values( array_map( 'intval', array_keys( $products ) ) );
+                        $return['value']  = $this->get_items( $key );
+                        $return['notice'] = esc_html__( 'Product not found.', 'goldsmith-core' );
+                        echo json_encode( $return );
+                        die();
+                    }
 
                     if ( ! array_key_exists( $product_id, $products ) ) {
                         $products = array(
@@ -421,6 +437,7 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
 
                     $return['status']   = 1;
                     $return['count']    = count( $products );
+                    $return['ids']      = array_values( array_map( 'intval', array_keys( $products ) ) );
                     $return['value']    = $this->get_items( $key );
                     $return['products'] = $products;
                 }
@@ -449,20 +466,29 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
                     $return['notice'] = esc_html__( 'Please log in to use the wishlist!', 'goldsmith-core' );
                 } else {
 
-                    $products = get_option( 'goldsmith_wishlist_' . $key ) ? get_option( 'goldsmith_wishlist_' . $key ) : array();
-                    $product  = wc_get_product( $product_id );
-                    $name     = '<span class="product-name">'.esc_html( $product->get_name() ).'</span>';
+                    $raw_products = get_option( 'goldsmith_wishlist_' . $key );
+                    $products     = is_array( $raw_products ) ? $raw_products : array();
+                    foreach ( array_keys( $products ) as $pid ) {
+                        if ( ! wc_get_product( $pid ) ) {
+                            unset( $products[ $pid ] );
+                        }
+                    }
+                    $product      = wc_get_product( $product_id );
+                    $product_name = $product ? $product->get_name() : esc_html__( 'Product', 'goldsmith-core' );
+                    $name         = '<span class="product-name">' . esc_html( $product_name ) . '</span>';
 
                     if ( array_key_exists( $product_id, $products ) ) {
                         unset( $products[ $product_id ] );
                         update_option( 'goldsmith_wishlist_' . $key, $products );
                         $this->update_meta( $product_id, 'goldsmith_wishlist_remove' );
                         $return['count']  = count( $products );
+                        $return['ids']    = array_values( array_map( 'intval', array_keys( $products ) ) );
+                        $return['value']  = $this->get_items( $key );
                         $return['status'] = 1;
 
                         if ( count( $products ) > 0 ) {
                             $return['notice'] = sprintf('<div class="goldsmith-small-title"><span class="product-name">%s</span> <span>%s</span></div>',
-                                esc_html( $product->get_name() ),
+                                esc_html( $product_name ),
                                 esc_html__( 'Removed from wishlist!', 'goldsmith-core' )
                             );
                         } else {
@@ -477,6 +503,11 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
                             );
                         }
                     } else {
+                        update_option( 'goldsmith_wishlist_' . $key, $products );
+                        $return['status'] = 1;
+                        $return['count']  = count( $products );
+                        $return['ids']    = array_values( array_map( 'intval', array_keys( $products ) ) );
+                        $return['value']  = $this->get_items( $key );
                         $return['notice'] = sprintf('%s<div class="goldsmith-small-title">%s</div><a class="goldsmith-btn-small mt-10%s" href="%s">%s</a>',
                             $icon,
                             esc_html__( 'The product does not exist on the wishlist!', 'goldsmith-core' ),
@@ -512,12 +543,14 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
                 $return['notice'] = esc_html__( 'Please log in to use the wishlist!', 'goldsmith-core' );
             } else {
 
-                $products = get_option( 'goldsmith_wishlist_'.$key );
+                $products = get_option( 'goldsmith_wishlist_' . $key );
 
-                foreach ( $products as $keyy => $value ) {
-                    $this->update_meta( $keyy, 'goldsmith_wishlist_clear' );
+                if ( is_array( $products ) ) {
+                    foreach ( $products as $keyy => $value ) {
+                        $this->update_meta( $keyy, 'goldsmith_wishlist_clear' );
+                    }
                 }
-                update_option( 'goldsmith_wishlist_'.$key, 0 );
+                update_option( 'goldsmith_wishlist_' . $key, array() );
 
                 $return['status']      = 1;
                 $return['notice_type'] = 'empty';
@@ -682,18 +715,7 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
 
         public static function get_count( $key = null )
         {
-            if ( ! $key ) {
-                $key = self::get_key();
-            }
-            $products = get_option( 'goldsmith_wishlist_' . $key );
-
-            if ( ( $key != '' ) && $products && is_array( $products ) ) {
-                $count = count( $products );
-            } else {
-                $count = 0;
-            }
-
-            return $count;
+            return count( self::get_products( $key ) );
         }
 
         public static function get_products( $key = null )
@@ -704,11 +726,13 @@ if ( ! class_exists( 'Goldsmith_Wishlist' ) ) {
             $products = get_option( 'goldsmith_wishlist_' . $key );
             $ids = array();
             if ( ( $key != '' ) && $products && is_array( $products ) ) {
-                foreach ( $products as $key => $id ) {
-                    $ids[] = $key;
+                foreach ( $products as $pid => $val ) {
+                    if ( function_exists( 'wc_get_product' ) && wc_get_product( $pid ) ) {
+                        $ids[] = (int) $pid;
+                    }
                 }
-                return $ids;
             }
+            return $ids;
         }
     }
     Goldsmith_Wishlist::get_instance();

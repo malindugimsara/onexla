@@ -146,9 +146,12 @@ function goldsmith_loop_product_type2() {
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	$url = get_permalink( $product->get_id() );
+	$url   = get_permalink( $product->get_id() );
+	$terms = get_the_terms( $product->get_id(), 'product_cat' );
+	$cat   = ( is_array( $terms ) && $terms ) ? $terms[0]->name : 'ONEXLA';
+	$short = trim( wp_strip_all_tags( (string) $product->get_short_description() ) );
 
-	echo '<div class="woocommerce goldsmith-product-type-2 goldsmith-product-loop-inner evoro-card" data-id="' . esc_attr( $product->get_id() ) . '">';
+	echo '<div class="woocommerce goldsmith-product-type-2 goldsmith-product-loop-inner evoro-card onexla-card" data-id="' . esc_attr( $product->get_id() ) . '">';
 	echo '<div class="goldsmith-product-thumb-wrapper evoro-card__media">';
 	echo evoro_card_media_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
 	echo evoro_card_sizes_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
@@ -159,8 +162,14 @@ function goldsmith_loop_product_type2() {
 	goldsmith_product_badge();
 	echo '</div>';
 	echo '<div class="evoro-card__body">';
+	echo '<span class="onexla-card__cat">' . esc_html( $cat ) . '</span>';
 	echo '<h6 class="goldsmith-product-name"><a href="' . esc_url( $url ) . '">' . esc_html( $product->get_name() ) . '</a></h6>';
-	woocommerce_template_loop_price(); // the instalment line follows it (inc/instalments.php)
+	if ( '' !== $short ) {
+		echo '<p class="onexla-card__desc">' . esc_html( $short ) . '</p>';
+	}
+	echo '<div class="onexla-card__bottom">';
+	woocommerce_template_loop_price();
+	echo '</div>';
 	echo evoro_colour_dots_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in inc/colours.php
 	echo '</div>';
 	echo '</div>';

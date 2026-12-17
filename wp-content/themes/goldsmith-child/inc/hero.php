@@ -22,10 +22,10 @@ function evoro_site_path( string $url ): string {
 	return $url;
 }
 
-/** The button's default link: the Women category, as a site path. */
+/** The button's default link: the Shop page, as a site path. */
 function evoro_hero_default_link(): string {
-	$url = get_term_link( 'women', 'product_cat' );
-	return is_wp_error( $url ) ? '/' : evoro_site_path( $url );
+	$url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+	return is_wp_error( $url ) ? '/shop/' : evoro_site_path( (string) $url );
 }
 
 /** Resolve a stored link for output: site paths get home_url(), http(s) is kept, anything else becomes the default. */
@@ -118,7 +118,7 @@ function evoro_hero_html( array $slides, string $layout ): string {
 	}
 	return '<section class="evoro-hero evoro-hero--' . ( $banner ? 'banner' : 'photo' ) . '" aria-label="' . ( $banner ? 'Featured offers' : 'Featured collection' ) . '" data-interval="6000"'
 		. '>'
-		. '<h1 class="screen-reader-text">Evoro — Style without limits</h1>'
+		. '<h1 class="screen-reader-text">ONEXLA — Solutions for Next-Gen Success</h1>'
 		. '<div class="evoro-hero__slides">' . $slides_html . '</div>'
 		. ( count( $slides ) > 1 ? '<div class="evoro-hero__dots">' . $dots . '</div>' : '' )
 		. '</section>';
@@ -137,6 +137,99 @@ function evoro_hero_shortcode(): string {
 	return evoro_hero_html( array_map( fn( $s ) => $s + [ 'url' => $url ], evoro_hero_slides() ), 'photo' );
 }
 add_shortcode( 'evoro_hero', 'evoro_hero_shortcode' );
+
+/**
+ * ONEXLA full-width horizontal sliding hero ([onexla_hero]):
+ * Minimal editorial typography on the left + seamlessly blended showcase photo on the right,
+ * sliding horizontally across 3 slides (HETXA ERP, Complete POS System, POS Supplies & Paper Rolls)
+ * with edge-mounted prev/next arrows and centered bottom dots.
+ */
+function onexla_hero_shortcode(): string {
+	$js_file = get_stylesheet_directory() . '/assets/js/onexla-hero.js';
+	if ( file_exists( $js_file ) ) {
+		wp_enqueue_script( 'onexla-hero', get_stylesheet_directory_uri() . '/assets/js/onexla-hero.js', [], (string) filemtime( $js_file ), true );
+	}
+
+	$img_base = get_stylesheet_directory_uri() . '/assets/img/onexla/';
+	$shop     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+	$cat_url  = function ( string $slug ) use ( $shop ): string {
+		$t = get_term_link( $slug, 'product_cat' );
+		return is_wp_error( $t ) ? $shop : (string) $t;
+	};
+
+	$slides = [
+		[
+			'theme'   => 'light',
+			'eyebrow' => 'HETXA ERP SYSTEM',
+			'title'   => 'Smarter business<br>starts with <span>HETXA</span>',
+			'cta'     => 'Explore HETXA ERP',
+			'url'     => $cat_url( 'hetxa-erp' ),
+			'img'     => $img_base . 'hero-hetxa-laptop.jpg',
+			'alt'     => 'HETXA ERP CRM Dashboard on Laptop and POS Billing Screen on Tablet',
+		],
+		[
+			'theme'   => 'dark',
+			'eyebrow' => 'HETXA POS SYSTEM',
+			'title'   => 'Complete counter<br><span>HETXA POS</span> setup',
+			'cta'     => 'Shop POS Bundles',
+			'url'     => $cat_url( 'pos-bundles' ),
+			'img'     => $img_base . 'hetxa-pos-real.webp',
+			'alt'     => 'HETXA POS Real Dual-Screen Counter System with Printer, Scanner & Cash Drawer',
+		],
+		[
+			'theme'   => 'emerald',
+			'eyebrow' => 'POS SUPPLIES &amp; GEAR',
+			'title'   => 'Thermal paper rolls<br>&amp; <span>POS accessories</span>',
+			'cta'     => 'Shop Supplies',
+			'url'     => $cat_url( 'pos-peripherals' ),
+			'img'     => $img_base . 'hero-slide-pos-supplies.jpg',
+			'alt'     => 'ONEXLA POS Supplies — Thermal Paper Rolls, Barcode Labels & Accessories',
+		],
+	];
+
+	$arrow_svg   = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+	$slides_html = '';
+	$dots_html   = '';
+
+	foreach ( $slides as $i => $s ) {
+		$first = 0 === $i;
+		$tag   = $first ? 'h1' : 'h2';
+
+		if ( ! empty( $s['mockups'] ) ) {
+			$media_html = '<div class="onexla-hslide__mockups">'
+				. '<div class="onexla-mockup onexla-mockup--back"><span class="onexla-mockup__bar"><i></i><i></i><i></i></span><img src="' . esc_url( $s['mockups'][0]['src'] ) . '" alt="' . esc_attr( $s['mockups'][0]['alt'] ) . '" loading="eager" fetchpriority="high"></div>'
+				. '<div class="onexla-mockup onexla-mockup--front"><span class="onexla-mockup__bar"><i></i><i></i><i></i></span><img src="' . esc_url( $s['mockups'][1]['src'] ) . '" alt="' . esc_attr( $s['mockups'][1]['alt'] ) . '" loading="eager" fetchpriority="high"></div>'
+				. '</div>';
+		} else {
+			$media_html = '<div class="onexla-hslide__media">'
+				. '<img src="' . esc_url( $s['img'] ) . '" alt="' . esc_attr( $s['alt'] ) . '" loading="eager"' . ( $first ? ' fetchpriority="high"' : '' ) . '>'
+				. '</div>';
+		}
+
+		$slides_html .= '<div class="onexla-hslide onexla-hslide--' . esc_attr( $s['theme'] ) . ( ! empty( $s['mockups'] ) ? ' onexla-hslide--mockups' : '' ) . ( $first ? ' is-active' : '' ) . '"' . ( $first ? '' : ' aria-hidden="true"' ) . '>'
+			. $media_html
+			. '<div class="onexla-hslide__inner">'
+			. '<div class="onexla-hslide__copy">'
+			. '<span class="onexla-hslide__eyebrow">' . $s['eyebrow'] . '</span>'
+			. '<' . $tag . ' class="onexla-hslide__title">' . $s['title'] . '</' . $tag . '>'
+			. '<a class="onexla-hslide__cta" href="' . esc_url( $s['url'] ) . '"' . ( $first ? '' : ' tabindex="-1"' ) . '>'
+			. esc_html( $s['cta'] ) . ' ' . $arrow_svg
+			. '</a>'
+			. '</div>'
+			. '</div>'
+			. '</div>';
+
+		$dots_html .= '<button type="button" class="onexla-hslider__dot' . ( $first ? ' is-active' : '' ) . '" aria-label="' . esc_attr( 'Show slide ' . ( $i + 1 ) . ': ' . wp_strip_all_tags( $s['eyebrow'] ) ) . '"' . ( $first ? ' aria-current="true"' : '' ) . '></button>';
+	}
+
+	return '<section class="onexla-hslider" data-interval="5000" role="region" aria-roledescription="carousel" aria-label="ONEXLA Featured Solutions">'
+		. '<div class="onexla-hslider__viewport">'
+		. '<div class="onexla-hslider__track">' . $slides_html . '</div>'
+		. '</div>'
+		. '<div class="onexla-hslider__dots">' . $dots_html . '</div>'
+		. '</section>';
+}
+add_shortcode( 'onexla_hero', 'onexla_hero_shortcode' );
 
 /** Customize → Homepage hero: the photos shown when no offer is on the slider, their phone crop, and where they link. */
 function evoro_hero_customizer( WP_Customize_Manager $wp_customize ): void {
