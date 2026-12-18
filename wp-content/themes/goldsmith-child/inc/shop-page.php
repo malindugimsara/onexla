@@ -8,14 +8,13 @@
 /** The categories in the strip, in order: the homepage's six ONEXLA categories. */
 const EVORO_SHOP_CATEGORY_SLUGS = [ 'hetxa-erp', 'pos-terminals', 'receipt-printers', 'barcode-scanners', 'cash-drawers', 'pos-bundles' ];
 
-/** No sidebar (price, size and colour filters) on any shop page. */
-add_filter( 'goldsmith_shop_layout', fn() => 'no-sidebar' );
+/** Left filter sidebar on Shop and Category pages. */
+add_filter( 'goldsmith_shop_layout', fn() => 'left-sidebar' );
 
 /**
- * The product grid's columns, whatever column switch is in the address: 2 on phones, 3 on tablets, 4 from 992px;
- * brand.css makes it 5 from 1281px, matching the homepage's carousels.
+ * The product grid's columns alongside the left sidebar: 2 on phones, 3 on tablets/desktops.
  */
-add_filter( 'goldsmith_product_column', fn() => 'row-cols-2 row-cols-md-3 row-cols-lg-4' );
+add_filter( 'goldsmith_product_column', fn() => 'row-cols-2 row-cols-md-3 row-cols-lg-3' );
 
 /** @return WP_Term[] the strip's categories that exist, in order. */
 function evoro_shop_category_terms(): array {

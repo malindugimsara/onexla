@@ -391,27 +391,11 @@ foreach ( $faq_groups as $fg ) {
 $faq_id = evoro_upsert_elementor_doc( 'FAQ', 'page', $faq_doc, [ '_wp_page_template' => 'default' ], [ 'post_content' => '' ] );
 delete_post_meta( $faq_id, '_elementor_page_settings' );
 
-/* ---------- Update Contact Page & Footer with Updated Piliyandala Address & Numbers ---------- */
+/* ---------- Update Contact Page & Footer with Modern Layout & Updated Piliyandala Details ---------- */
 $c = evoro_contact_details();
 $contact_doc = [
-	evoro_el_section( [ 'css_classes' => 'evoro-contact', 'padding' => onx_p( 56, 56, 16 ) ], [
-		[ 'size' => 42, 'widgets' => [
-			evoro_el_widget( 'heading', array_merge( [ 'title' => 'TALK TO ONEXLA', 'header_size' => 'p', 'align' => 'left', 'title_color' => '#008661' ], evoro_el_typo( 'Montserrat', 12, '700', [ 'typography_letter_spacing' => [ 'unit' => 'px', 'size' => 2 ] ] ) ) ),
-			evoro_el_widget( 'heading', array_merge( [ 'title' => 'Get in <em class="evoro-accent">Touch</em>', 'header_size' => 'h1', 'align' => 'left', 'title_color' => '#111111' ], evoro_el_typo( 'Montserrat', 40, '700' ) ) ),
-			evoro_el_widget( 'text-editor', array_merge( [
-				'editor'     => '<p>Take your business to the next level with smarter business management! Contact us for <strong>HETXA ERP</strong> live demos, POS hardware packages, or current stock pricing.</p>'
-					. '<p><strong>Address:</strong> <a href="' . esc_url( $c['maps'] ) . '">' . esc_html( $c['address'] ) . '</a></p>'
-					. '<p><strong>Telephone:</strong> <a href="' . esc_url( 'tel:+94112617664' ) . '">' . esc_html( $c['office'] ) . '</a><br>'
-					. '<strong>Mobile / Hotline:</strong> <a href="' . esc_url( $c['tel'] ) . '">' . esc_html( $c['mobile'] ) . '</a><br>'
-					. '<strong>WhatsApp:</strong> <a href="' . esc_url( $c['whatsapp'] ) . '">' . esc_html( $c['mobile'] ) . '</a><br>'
-					. '<strong>Email:</strong> <a href="' . esc_url( 'mailto:' . $c['email'] ) . '">' . esc_html( $c['email'] ) . '</a></p>'
-					. '<p><em>* Used Devices: 6 months warranty · All other brand-new devices: 1 year warranty · Prices may change depending on current stock availability.</em></p>',
-				'text_color' => '#333333',
-			], evoro_el_typo( 'Montserrat', 15, '400', [ 'typography_line_height' => [ 'unit' => 'em', 'size' => 1.7 ] ] ) ) ),
-		] ],
-		[ 'size' => 58, 'settings' => [ 'padding' => onx_p( 0, 0, 24 ) ], 'widgets' => [
-			evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_demo_form]' ] ),
-		] ],
+	evoro_el_section( [ 'layout' => 'full_width', 'gap' => 'no', 'padding' => onx_p( 0, 0, 0 ) ], [
+		[ 'widgets' => [ evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_contact_page]' ] ) ] ],
 	] ),
 ];
 $contact_id = evoro_upsert_elementor_doc( 'Contact', 'page', $contact_doc, [ '_wp_page_template' => 'default' ], [ 'post_content' => '' ] );

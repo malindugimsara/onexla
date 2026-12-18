@@ -38,6 +38,17 @@ function evoro_enqueue_brand(): void {
 			'wishlistUrl' => $wish_page ? (string) get_permalink( $wish_page ) : home_url( '/wishlist/' ),
 		] );
 	}
+
+	$scroll_file = get_stylesheet_directory() . '/assets/js/onexla-scroll.js';
+	if ( file_exists( $scroll_file ) ) {
+		wp_enqueue_script(
+			'onexla-scroll',
+			get_stylesheet_directory_uri() . '/assets/js/onexla-scroll.js',
+			[],
+			(string) filemtime( $scroll_file ),
+			true
+		);
+	}
 }
 // Priority 20: after Goldsmith registers its own styles at the default priority.
 add_action( 'wp_enqueue_scripts', 'evoro_enqueue_brand', 20 );

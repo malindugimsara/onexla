@@ -507,12 +507,8 @@ evoro_menu_cat( $menu_id, 'barcode-scanners', $pos_parent, 'Barcode Scanners' );
 evoro_menu_cat( $menu_id, 'cash-drawers', $pos_parent, 'Cash Drawers' );
 evoro_menu_cat( $menu_id, 'pos-bundles', $pos_parent, 'Complete POS Bundles' );
 
-evoro_menu_add( $menu_id, [ 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => wc_get_page_id( 'shop' ), 'menu-item-title' => 'Shop All' ] );
-if ( $about_id = $page_id( 'About Us' ) ) {
-	evoro_menu_add( $menu_id, [ 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $about_id, 'menu-item-title' => 'About Us' ] );
-}
-if ( $faq_id = $page_id( 'FAQ' ) ) {
-	evoro_menu_add( $menu_id, [ 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $faq_id, 'menu-item-title' => 'FAQ' ] );
+if ( $contact_id = $page_id( 'Contact' ) ) {
+	evoro_menu_add( $menu_id, [ 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $contact_id, 'menu-item-title' => 'Contact Us' ] );
 }
 evoro_menu_add( $menu_id, [
 	'menu-item-type'    => 'custom',
@@ -656,10 +652,10 @@ $home_doc = [
 		] ),
 	] ] ], [ 'padding' => onx_pad( 44, 24 ) ] ),
 
-	// 3. Featured ERP & POS Solutions (Newest)
+	// 3. POS Hardware & Packages (Curated 5 items)
 	onx_section( 'evoro-home-4-new', [ [ 'widgets' => [
-		onx_section_title( 'Featured <em class="evoro-accent">Solutions</em>' ),
-		onx_product_slider( '' ),
+		onx_section_title( 'POS Hardware &amp; <em class="evoro-accent">Packages</em>' ),
+		evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_featured_products]' ] ),
 		array_replace_recursive( onx_button( 'Explore All Products', wc_get_page_permalink( 'shop' ), true ), [ 'settings' => [ '_margin' => $btn_margin ] ] ),
 	] ] ], [ 'padding' => onx_pad( 24, 56 ) ] ),
 
@@ -704,12 +700,10 @@ $home_doc = [
 		] ),
 	] ] ], [ 'background_background' => 'classic', 'background_color' => '#F4F7F6', 'padding' => onx_pad( 8, 56 ) ] ),
 
-	// 9. Newsletter / Product Updates (lightweight native form — zero MailPoet overhead)
-	onx_section( 'evoro-home-9-newsletter evoro-newsletter', [ [ 'widgets' => [
-		onx_section_title( 'Stay Ahead with <em class="evoro-accent">ONEXLA</em>' ),
-		onx_label( 'HETXA ERP release notes, hardware bundles & retail tech insights', '#333333' ),
-		evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_newsletter]' ] ),
-	] ] ], [ 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => onx_pad( 56, 56 ) ] ),
+	// 9. Split CTA Card (above footer)
+	onx_section( 'evoro-home-9-newsletter onexla-home-split-cta', [ [ 'widgets' => [
+		evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_split_cta]' ] ),
+	] ] ], [ 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => onx_pad( 56, 64 ) ] ),
 ];
 
 $home_id = evoro_upsert_elementor_doc( 'Home', 'page', $home_doc, [ '_wp_page_template' => 'default' ], [ 'post_name' => 'home', 'post_content' => '' ] );
@@ -901,24 +895,8 @@ onx_upsert_page( 'About Us', $about_doc );
 
 // Contact Page
 $contact_doc = [
-	evoro_el_section( [ 'css_classes' => 'evoro-contact', 'padding' => onx_pad( 56, 56 ) ], [
-		[ 'size' => 42, 'widgets' => [
-			onx_label( 'Talk to ONEXLA', '#008661', 'left' ),
-			onx_heading( 'Get in <em class="evoro-accent">Touch</em>', 40, '#111111', 'left', 'h1' ),
-			evoro_el_widget( 'text-editor', array_merge( [
-				'editor'     => '<p>Looking to schedule a live walkthrough of <strong>HETXA ERP</strong>, order POS hardware for a new branch, or request bulk corporate pricing? Our solutions team replies within one working day.</p>'
-					. '<p><strong>Location:</strong> <a href="' . esc_url( $c['maps'] ) . '">' . esc_html( $c['address'] ) . '</a></p>'
-					. '<p><strong>Office:</strong> <a href="' . esc_url( $c['tel'] ) . '">' . esc_html( $c['office'] ) . '</a><br>'
-					. '<strong>Hotline / Mobile:</strong> <a href="' . esc_url( $c['tel'] ) . '">' . esc_html( $c['mobile'] ) . '</a><br>'
-					. '<strong>WhatsApp:</strong> <a href="' . esc_url( $c['whatsapp'] ) . '">' . esc_html( $c['mobile'] ) . '</a><br>'
-					. '<strong>Email:</strong> <a href="' . esc_url( 'mailto:' . $c['email'] ) . '">' . esc_html( $c['email'] ) . '</a></p>'
-					. '<p><strong>Support Hours:</strong> Monday – Saturday, 8:30 AM – 6:30 PM (SLST)</p>',
-				'text_color' => '#333333',
-			], evoro_el_typo( 'Montserrat', 15, '400', [ 'typography_line_height' => [ 'unit' => 'em', 'size' => 1.7 ] ] ) ) ),
-		] ],
-		[ 'size' => 58, 'settings' => [ 'padding' => onx_pad( 0, 0, 24 ) ], 'widgets' => [
-			evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_demo_form]' ] ),
-		] ],
+	evoro_el_section( [ 'layout' => 'full_width', 'gap' => 'no', 'padding' => onx_pad( 0, 0, 0, 0 ) ], [
+		[ 'widgets' => [ evoro_el_widget( 'shortcode', [ 'shortcode' => '[onexla_contact_page]' ] ) ] ],
 	] ),
 ];
 onx_upsert_page( 'Contact', $contact_doc );

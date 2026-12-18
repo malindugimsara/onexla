@@ -7,62 +7,48 @@
  */
 
 function onexla_hetxa_showcase_shortcode(): string {
-	$erp_link = get_term_link( 'hetxa-erp', 'product_cat' );
-	$erp_url  = is_wp_error( $erp_link ) ? home_url( '/shop/' ) : (string) $erp_link;
-	$demo_url = home_url( '/contact/#demo' );
+	$shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+	$cat_url = function ( string $slug ) use ( $shop ): string {
+		$t = get_term_link( $slug, 'product_cat' );
+		return is_wp_error( $t ) ? $shop : (string) $t;
+	};
+	$img_base = get_stylesheet_directory_uri() . '/assets/img/onexla/';
+	$arrow    = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-	$modules = [
-		[
-			'title' => 'Touchscreen POS & Billing',
-			'desc'  => 'Lightning-fast checkout with barcode scanning, split payments, hold bills, and seamless offline sync.',
-			'icon'  => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/>',
-		],
-		[
-			'title' => 'Smart Inventory & Stock',
-			'desc'  => 'Track real-time stock across warehouses, auto-reorder alerts, GRNs, stock transfers, and barcode label printing.',
-			'icon'  => '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
-		],
-		[
-			'title' => 'Accounting & Financials',
-			'desc'  => 'Automated general ledger, profit & loss, cashflow reports, supplier payables, and Sri Lankan tax compliance.',
-			'icon'  => '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
-		],
-		[
-			'title' => 'Multi-Branch Cloud Control',
-			'desc'  => 'Monitor sales, cashier shifts, and branch performance live from any desktop, tablet, or mobile device.',
-			'icon'  => '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
-		],
-		[
-			'title' => 'CRM & Customer Loyalty',
-			'desc'  => 'Build repeat business with customer profiles, loyalty points, SMS/WhatsApp receipts, and targeted offers.',
-			'icon'  => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-		],
-		[
-			'title' => 'Hardware Plug & Play',
-			'desc'  => 'Pre-tested with ONEXLA dual-screen POS terminals, 80mm thermal printers, 2D scanners, and automatic cash drawers.',
-			'icon'  => '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>',
-		],
-	];
-
-	$cards = '';
-	foreach ( $modules as $m ) {
-		$cards .= '<article class="onexla-mod">'
-			. '<div class="onexla-mod__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $m['icon'] . '</svg></div>'
-			. '<h3 class="onexla-mod__title">' . esc_html( $m['title'] ) . '</h3>'
-			. '<p class="onexla-mod__desc">' . esc_html( $m['desc'] ) . '</p>'
-			. '</article>';
-	}
-
-	return '<section class="onexla-erp-showcase" aria-labelledby="onexla-erp-heading">'
-		. '<div class="onexla-erp-showcase__head">'
-		. '<span class="onexla-eyebrow">Flagship Enterprise Platform</span>'
-		. '<h2 id="onexla-erp-heading" class="onexla-erp-showcase__title">Built Around <span>HETXA ERP</span> System</h2>'
-		. '<p class="onexla-erp-showcase__sub">Everything you need to automate billing, stock, accounts, and multi-branch operations — unified in one fast, reliable platform.</p>'
+	return '<section class="onexla-bento" aria-label="HETXA ERP and ONEXLA POS Highlights">'
+		. '<div class="onexla-bento__grid">'
+		// Left tall card: HETXA ERP
+		. '<a class="onexla-bento__card onexla-bento__card--tall" data-onexla-reveal href="' . esc_url( $cat_url( 'hetxa-erp' ) ) . '">'
+		. '<div class="onexla-bento__img"><img src="' . esc_url( $img_base . 'bento-erp-tall.jpg' ) . '" alt="HETXA ERP Dashboard on Laptop & Smartphone" loading="lazy"></div>'
+		. '<div class="onexla-bento__content">'
+		. '<span class="onexla-bento__eyebrow">HETXA ERP SYSTEM</span>'
+		. '<h2 class="onexla-bento__title">Smarter billing, stock &amp; multi-branch control</h2>'
+		. '<p class="onexla-bento__sub">From Rs 15,000 · Free installation &amp; training.</p>'
+		. '<span class="onexla-bento__cta">Explore HETXA ERP ' . $arrow . '</span>'
 		. '</div>'
-		. '<div class="onexla-erp-grid">' . $cards . '</div>'
-		. '<div class="onexla-erp-showcase__foot">'
-		. '<a class="onexla-hero__btn onexla-hero__btn--primary" href="' . esc_url( $demo_url ) . '">Book Free HETXA Live Demo</a>'
-		. '<a class="onexla-hero__btn onexla-hero__btn--dark-outline" href="' . esc_url( $erp_url ) . '">View HETXA ERP Plans</a>'
+		. '</a>'
+
+		// Top-right card: Complete POS Bundles
+		. '<a class="onexla-bento__card onexla-bento__card--dark" data-onexla-reveal style="--reveal-delay:120ms" href="' . esc_url( $cat_url( 'pos-bundles' ) ) . '">'
+		. '<div class="onexla-bento__img"><img src="' . esc_url( $img_base . 'bento-pos-bundle.jpg' ) . '" alt="Complete Touch POS Terminal, Printer, Scanner & Cash Drawer" loading="lazy"></div>'
+		. '<div class="onexla-bento__content">'
+		. '<span class="onexla-bento__eyebrow">POS PACKAGES</span>'
+		. '<h3 class="onexla-bento__title">Complete counter POS setups</h3>'
+		. '<p class="onexla-bento__sub">Desktop, Single &amp; Dual-Screen packages.</p>'
+		. '<span class="onexla-bento__cta">Shop Packages ' . $arrow . '</span>'
+		. '</div>'
+		. '</a>'
+
+		// Bottom-right card: POS Peripherals & Supplies
+		. '<a class="onexla-bento__card onexla-bento__card--mint" data-onexla-reveal style="--reveal-delay:220ms" href="' . esc_url( $cat_url( 'pos-peripherals' ) ) . '">'
+		. '<div class="onexla-bento__img"><img src="' . esc_url( $img_base . 'bento-pos-supplies.jpg' ) . '" alt="Thermal Printers, Label Printers, Scanners and 80mm Paper Rolls" loading="lazy"></div>'
+		. '<div class="onexla-bento__content">'
+		. '<span class="onexla-bento__eyebrow">POS SUPPLIES &amp; GEAR</span>'
+		. '<h3 class="onexla-bento__title">Printers, scanners &amp; 80mm rolls</h3>'
+		. '<p class="onexla-bento__sub">1-year warranty on all brand-new devices.</p>'
+		. '<span class="onexla-bento__cta">Shop Devices ' . $arrow . '</span>'
+		. '</div>'
+		. '</a>'
 		. '</div>'
 		. '</section>';
 }
@@ -210,3 +196,249 @@ function onexla_newsletter_shortcode(): string {
 		. '</form>';
 }
 add_shortcode( 'onexla_newsletter', 'onexla_newsletter_shortcode' );
+
+/**
+ * Curated 5-item POS Hardware & Packages showcase ([onexla_featured_products]) for the homepage.
+ * Displays the exact 5 requested products in order using the theme's standard .onexla-card template.
+ */
+function onexla_featured_products_shortcode(): string {
+	if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
+		return '';
+	}
+	$skus = [
+		'ONX-PKG-DESKTOP',    // HETXA ERP + Desktop POS Package (Rs 119,000)
+		'ONX-DEV-ZEBRA-PRT',  // Zebra Barcode Printer (Rs 65,500)
+		'ONX-DEV-THERMAL-80', // Thermal Printer (80mm) (Rs 16,500)
+		'ONX-DEV-SCAN-DESK',  // Barcode Scanner (Desktop) (Rs 16,500)
+		'ONX-DEV-DUAL-POS',   // Dual Screen POS Terminal (Rs 165,000)
+	];
+	$ids = array_values( array_filter( array_map( 'wc_get_product_id_by_sku', $skus ) ) );
+	if ( ! $ids ) {
+		return '';
+	}
+
+	ob_start();
+	echo '<div class="goldsmith-products-wrapper onexla-featured-grid">';
+	global $post, $product;
+	foreach ( $ids as $id ) {
+		$post = get_post( $id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		if ( ! $post ) {
+			continue;
+		}
+		setup_postdata( $post );
+		$product = wc_get_product( $id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		if ( $product && $product->is_visible() ) {
+			echo '<div class="goldsmith-loop-product product_item">';
+			wc_get_template_part( 'content', 'product' );
+			echo '</div>';
+		}
+	}
+	wp_reset_postdata();
+	echo '</div>';
+	return (string) ob_get_clean();
+}
+add_shortcode( 'onexla_featured_products', 'onexla_featured_products_shortcode' );
+
+/**
+ * Modern enterprise-tech ONEXLA footer ([onexla_footer]).
+ */
+function onexla_footer_shortcode(): string {
+	$shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+	$cat_url = function ( string $slug ) use ( $shop ): string {
+		$t = get_term_link( $slug, 'product_cat' );
+		return is_wp_error( $t ) ? $shop : (string) $t;
+	};
+	$page_url = function ( string $title ): string {
+		$p = get_posts( [ 'post_type' => 'page', 'title' => $title, 'numberposts' => 1, 'fields' => 'ids', 'post_status' => 'publish' ] );
+		return $p ? (string) get_permalink( (int) $p[0] ) : home_url( '/' );
+	};
+
+	$logo_posts = get_posts( [ 'post_type' => 'attachment', 'title' => 'onexla-logo-dark', 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ] );
+	$logo_url   = $logo_posts ? (string) wp_get_attachment_url( (int) $logo_posts[0] ) : get_stylesheet_directory_uri() . '/assets/img/onexla/onexla-logo-dark.png';
+	$faq_url    = $page_url( 'FAQ' );
+	$demo_url   = home_url( '/contact/#demo' );
+
+	$pay_dir  = get_stylesheet_directory_uri() . '/assets/img/payments/';
+	$pay_html = implode( '', array_map(
+		fn( $l ) => '<img class="onexla-footer__pay-img" src="' . esc_url( $pay_dir . $l[0] ) . '" alt="' . esc_attr( $l[1] ) . '" width="54" height="32" loading="lazy">',
+		[ [ 'payhere.png', 'PayHere' ], [ 'visa.png', 'Visa' ], [ 'mastercard.png', 'Mastercard' ], [ 'koko.png', 'Koko' ], [ 'mintpay.png', 'Mintpay' ] ]
+	) );
+
+	$wa_url = 'https://wa.me/94774341227?text=' . rawurlencode( 'Hello ONEXLA, I would like to inquire about HETXA ERP / POS devices.' );
+	$maps   = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( '140/1, Moratuwa Road, Piliyandala, Sri Lanka' );
+
+	return '<footer class="onexla-footer" aria-label="ONEXLA Footer">'
+		. '<div class="onexla-footer__top-glow" aria-hidden="true"></div>'
+		. '<div class="onexla-footer__inner">'
+		. '<div class="onexla-footer__grid">'
+
+		// Brand column
+		. '<div class="onexla-footer__brand">'
+		. '<a class="onexla-footer__logo" href="' . esc_url( home_url( '/' ) ) . '"><img src="' . esc_url( $logo_url ) . '" alt="ONEXLA — Solutions for Next-Gen Success" loading="lazy"></a>'
+		. '<p class="onexla-footer__bio">Empowering modern retail, hospitality, and multi-branch enterprises with the <strong>HETXA ERP System</strong> and commercial-grade <strong>POS hardware</strong>.</p>'
+		. '<a class="onexla-footer__demo-btn" href="' . esc_url( $demo_url ) . '">Book Free HETXA Demo &rarr;</a>'
+		. '<div class="onexla-footer__socials">'
+		. '<a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>'
+		. '<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>'
+		. '<a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>'
+		. '<a href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>'
+		. '</div>'
+		. '</div>'
+
+		// Solutions column
+		. '<div class="onexla-footer__col">'
+		. '<h4 class="onexla-footer__heading">Solutions</h4>'
+		. '<ul class="onexla-footer__links">'
+		. '<li><a href="' . esc_url( $cat_url( 'hetxa-erp' ) ) . '">HETXA ERP System</a></li>'
+		. '<li><a href="' . esc_url( $cat_url( 'pos-bundles' ) ) . '">Complete POS Packages</a></li>'
+		. '<li><a href="' . esc_url( $cat_url( 'pos-terminals' ) ) . '">Touchscreen POS Terminals</a></li>'
+		. '<li><a href="' . esc_url( $cat_url( 'receipt-printers' ) ) . '">Receipt &amp; Label Printers</a></li>'
+		. '<li><a href="' . esc_url( $cat_url( 'barcode-scanners' ) ) . '">Barcode Scanners</a></li>'
+		. '<li><a href="' . esc_url( $cat_url( 'cash-drawers' ) ) . '">Cash Drawers &amp; Rolls</a></li>'
+		. '</ul>'
+		. '</div>'
+
+		// Support & Company column
+		. '<div class="onexla-footer__col">'
+		. '<h4 class="onexla-footer__heading">Support &amp; Info</h4>'
+		. '<ul class="onexla-footer__links">'
+		. '<li><a href="' . esc_url( $page_url( 'About Us' ) ) . '">About ONEXLA</a></li>'
+		. '<li><a href="' . esc_url( $shop ) . '">Shop All Products</a></li>'
+		. '<li><a href="' . esc_url( $faq_url . '#delivery' ) . '">Installation &amp; Training</a></li>'
+		. '<li><a href="' . esc_url( $faq_url . '#warranty' ) . '">Warranty Terms</a></li>'
+		. '<li><a href="' . esc_url( $page_url( 'Order Tracking' ) ) . '">Order Tracking</a></li>'
+		. '<li><a href="' . esc_url( $faq_url ) . '">FAQ</a></li>'
+		. '</ul>'
+		. '</div>'
+
+		// Contact Card column
+		. '<div class="onexla-footer__contact-card">'
+		. '<h4 class="onexla-footer__heading">Get in Touch</h4>'
+		. '<ul class="onexla-footer__contact-list">'
+		. '<li><span>Address</span><a href="' . esc_url( $maps ) . '" target="_blank" rel="noopener">140/1, Moratuwa Road, Piliyandala</a></li>'
+		. '<li><span>Hotline</span><a href="tel:+94774341227">077 434 1227</a></li>'
+		. '<li><span>Office</span><a href="tel:+94112617664">0112 617 664</a></li>'
+		. '<li><span>Email</span><a href="mailto:info@onexla.com">info@onexla.com</a></li>'
+		. '</ul>'
+		. '<p class="onexla-footer__note">6M warranty on used devices · 1Y warranty on brand-new gear.</p>'
+		. '</div>'
+
+		. '</div>'
+		. '<div class="onexla-footer__bottom">'
+		. '<p class="onexla-footer__copy">&copy; 2026 <strong>ONEXLA</strong>. All rights reserved. Solutions for Next-Gen Success.</p>'
+		. '<div class="onexla-footer__pay" aria-label="Accepted payment methods">' . $pay_html . '</div>'
+		. '</div>'
+		. '</div>'
+		. '</footer>';
+}
+add_shortcode( 'onexla_footer', 'onexla_footer_shortcode' );
+
+/**
+ * 2-column Split CTA Card ([onexla_split_cta]) replacing the newsletter section above the footer.
+ */
+function onexla_split_cta_shortcode(): string {
+	$demo_url = home_url( '/contact/#demo' );
+	$img_url  = get_stylesheet_directory_uri() . '/assets/img/onexla/cta-team-colombo.jpg';
+	$cube_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>';
+	$diag_svg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+	return '<section class="onexla-split-cta" data-onexla-reveal aria-labelledby="onexla-split-cta-title">'
+		. '<div class="onexla-split-cta__left">'
+		. '<span class="onexla-split-cta__pill">' . $cube_svg . ' GET IN TOUCH</span>'
+		. '<h2 id="onexla-split-cta-title" class="onexla-split-cta__title">Let&rsquo;s Build Your Smarter Business Together.</h2>'
+		. '<p class="onexla-split-cta__desc">Partner with ONEXLA to deploy HETXA ERP and commercial POS hardware, streamline daily billing, and achieve sustainable growth across Sri Lanka.</p>'
+		. '<a class="onexla-split-cta__btn" href="' . esc_url( $demo_url ) . '">'
+		. '<span>Get Started Now</span>'
+		. '<span class="onexla-split-cta__btn-circle">' . $diag_svg . '</span>'
+		. '</a>'
+		. '</div>'
+		. '<div class="onexla-split-cta__right">'
+		. '<img src="' . esc_url( $img_url ) . '" alt="ONEXLA Enterprise Solutions & Consultation Team" loading="lazy">'
+		. '</div>'
+		. '</section>';
+}
+add_shortcode( 'onexla_split_cta', 'onexla_split_cta_shortcode' );
+
+/**
+ * Modern ONEXLA Contact Us page layout ([onexla_contact_page]).
+ */
+function onexla_contact_page_shortcode(): string {
+	$phone_svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+	$mail_svg  = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+	$pin_svg   = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+	$wa_svg    = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+	$wa_url    = 'https://wa.me/94774341227?text=' . rawurlencode( 'Hello ONEXLA, I would like to book a free HETXA ERP demo / POS hardware quote.' );
+	$maps_url  = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( '140/1, Moratuwa Road, Piliyandala, Sri Lanka' );
+
+	return '<div class="onexla-contact-wrap">'
+		// Dark enterprise hero header
+		. '<section class="onexla-contact-hero">'
+		. '<div class="onexla-contact-hero__inner">'
+		. '<span class="onexla-hero__badge">Talk to ONEXLA</span>'
+		. '<h1 class="onexla-contact-hero__title">Upgrade to <span>HETXA ERP</span> &amp; Smart POS</h1>'
+		. '<p class="onexla-contact-hero__sub">Book a free live walkthrough, request custom multi-branch POS hardware pricing, or speak directly with our Sri Lankan engineering &amp; sales team.</p>'
+		. '</div>'
+		. '</section>'
+
+		// Main 2-column content
+		. '<section class="onexla-contact-body">'
+		. '<div class="onexla-contact-grid">'
+
+		// Left column: quick contact cards + showroom card
+		. '<div class="onexla-contact-info">'
+		. '<div class="onexla-contact-cards">'
+		. '<a class="onexla-cinfo-card" href="tel:+94774341227">'
+		. '<span class="onexla-cinfo-card__icon">' . $phone_svg . '</span>'
+		. '<span class="onexla-cinfo-card__label">Sales &amp; Support Hotline</span>'
+		. '<strong class="onexla-cinfo-card__val">077 434 1227</strong>'
+		. '</a>'
+		. '<a class="onexla-cinfo-card" href="tel:+94112617664">'
+		. '<span class="onexla-cinfo-card__icon">' . $phone_svg . '</span>'
+		. '<span class="onexla-cinfo-card__label">Office Telephone</span>'
+		. '<strong class="onexla-cinfo-card__val">0112 617 664</strong>'
+		. '</a>'
+		. '<a class="onexla-cinfo-card onexla-cinfo-card--wa" href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener">'
+		. '<span class="onexla-cinfo-card__icon">' . $wa_svg . '</span>'
+		. '<span class="onexla-cinfo-card__label">WhatsApp Quick Chat</span>'
+		. '<strong class="onexla-cinfo-card__val">Message on WhatsApp &rarr;</strong>'
+		. '</a>'
+		. '<a class="onexla-cinfo-card" href="mailto:info@onexla.com">'
+		. '<span class="onexla-cinfo-card__icon">' . $mail_svg . '</span>'
+		. '<span class="onexla-cinfo-card__label">Business Email</span>'
+		. '<strong class="onexla-cinfo-card__val">info@onexla.com</strong>'
+		. '</a>'
+		. '</div>'
+
+		// Showroom & Warranty dark surface card
+		. '<div class="onexla-contact-office">'
+		. '<div class="onexla-contact-office__head">'
+		. '<span class="onexla-cinfo-card__icon">' . $pin_svg . '</span>'
+		. '<div><span class="onexla-contact-office__eyebrow">Showroom &amp; Demo Center</span><h3>140/1, Moratuwa Road, Piliyandala</h3></div>'
+		. '</div>'
+		. '<p class="onexla-contact-office__hours"><strong>Business Hours:</strong> Monday – Saturday, 8:30 AM – 6:30 PM (SLST)</p>'
+		. '<ul class="onexla-contact-office__perks">'
+		. '<li>Free Installation &amp; Staff Training on all POS Packages</li>'
+		. '<li>6 Months Warranty on Used Devices · 1 Year on Brand-New Hardware</li>'
+		. '<li>Prices subject to current stock availability</li>'
+		. '</ul>'
+		. '<a class="onexla-contact-office__map" href="' . esc_url( $maps_url ) . '" target="_blank" rel="noopener">Open Location in Google Maps &rarr;</a>'
+		. '</div>'
+		. '</div>'
+
+		// Right column: Demo & Quote Form
+		. '<div class="onexla-contact-form-col">'
+		. do_shortcode( '[onexla_demo_form]' )
+		. '</div>'
+
+		. '</div>'
+
+		// 3-step onboarding strip
+		. '<div class="onexla-contact-steps">'
+		. '<div class="onexla-cstep"><span class="onexla-cstep__num">01</span><h4>Share Your Requirements</h4><p>Tell us your business type, branch count, and whether you need HETXA ERP, POS hardware, or a full bundle.</p></div>'
+		. '<div class="onexla-cstep"><span class="onexla-cstep__num">02</span><h4>Live Demo &amp; Custom Quote</h4><p>Our specialist schedules an online or Piliyandala showroom demo and confirms live stock pricing.</p></div>'
+		. '<div class="onexla-cstep"><span class="onexla-cstep__num">03</span><h4>Free Setup &amp; Training</h4><p>We pre-configure your POS devices, install HETXA ERP, and train your cashiers and managers.</p></div>'
+		. '</div>'
+		. '</section>'
+		. '</div>';
+}
+add_shortcode( 'onexla_contact_page', 'onexla_contact_page_shortcode' );
