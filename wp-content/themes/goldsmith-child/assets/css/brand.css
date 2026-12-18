@@ -4444,15 +4444,17 @@ header.goldsmith-header-default .goldsmith-logo-img,
 	color: #FFFFFF;
 }
 
-/* Right-side photo blended smoothly into the slide background */
+/* Right-side photo blended seamlessly into the slide background (no hard vertical seam) */
 .onexla-hslide__media {
 	position: absolute;
 	top: 0;
 	right: 0;
 	bottom: 0;
-	width: 56%;
+	width: 64%;
 	z-index: 1;
 	overflow: hidden;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .28) 18%, rgba(0, 0, 0, .82) 38%, #000 58%);
+	mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .28) 18%, rgba(0, 0, 0, .82) 38%, #000 58%);
 }
 .onexla-hslide__media img {
 	display: block;
@@ -4462,19 +4464,7 @@ header.goldsmith-header-default .goldsmith-logo-img,
 	object-position: center;
 }
 .onexla-hslide__media::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-}
-.onexla-hslide--dark .onexla-hslide__media::after {
-	background: linear-gradient(90deg, #111111 0%, rgba(17, 17, 17, .55) 24%, rgba(17, 17, 17, 0) 58%);
-}
-.onexla-hslide--light .onexla-hslide__media::after {
-	background: linear-gradient(90deg, #E9F1EE 0%, rgba(233, 241, 238, .65) 26%, rgba(233, 241, 238, 0) 60%);
-}
-.onexla-hslide--emerald .onexla-hslide__media::after {
-	background: linear-gradient(90deg, #0F231D 0%, rgba(15, 35, 29, .55) 26%, rgba(15, 35, 29, 0) 58%);
+	display: none;
 }
 
 /* Minimal editorial copy column */
@@ -4600,6 +4590,8 @@ header.goldsmith-header-default .goldsmith-logo-img,
 		position: relative;
 		width: 100%;
 		aspect-ratio: 16 / 10;
+		-webkit-mask-image: none;
+		mask-image: none;
 	}
 	.onexla-hslide__media::after { display: none; }
 	.onexla-hslide__inner {
@@ -6293,4 +6285,101 @@ html.onexla-anim-ready .onexla-reveal.is-revealed {
 }
 @media (max-width: 575px) {
 	.onexla-contact-cards { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================================
+ * ONEXLA Single Product Assurance & Consultation Section (.onexla-passure)
+ * =========================================================================================== */
+.onexla-passure {
+	margin-top: 56px;
+	margin-bottom: 16px;
+}
+.onexla-passure__banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 28px;
+	padding: 36px 40px;
+	border-radius: 18px;
+	background:
+		radial-gradient(circle at 86% 24%, rgba(0, 134, 97, .32) 0%, rgba(17, 17, 17, 0) 54%),
+		linear-gradient(135deg, #0E1311 0%, #111111 62%, #162822 100%);
+	border: 1px solid rgba(51, 153, 103, .35);
+	color: #FFFFFF;
+}
+.onexla-passure__copy {
+	max-width: 680px;
+}
+.onexla-passure__title {
+	margin: 0 0 8px;
+	font-family: var(--evoro-font-sans);
+	font-size: clamp(20px, 2.2vw, 28px);
+	font-weight: 800;
+	line-height: 1.25;
+	color: #FFFFFF;
+}
+.onexla-passure__sub {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, .82);
+}
+.onexla-passure__sub strong {
+	color: #6CE5B1;
+}
+.onexla-passure__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	flex-shrink: 0;
+}
+.onexla-passure__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 18px;
+}
+.onexla-passure__card {
+	padding: 24px 22px;
+	border-radius: 14px;
+	background: #F4F7F6;
+	border: 1px solid #DDE6E2;
+	transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.onexla-passure__card:hover {
+	border-color: #008661;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(0, 134, 97, .09);
+}
+.onexla-passure__icon {
+	width: 40px;
+	height: 40px;
+	margin-bottom: 12px;
+	border-radius: 10px;
+	background: #FFFFFF;
+	border: 1px solid #DDE6E2;
+	color: #008661;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.onexla-passure__card h4 {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #111111;
+}
+.onexla-passure__card p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #333333;
+}
+@media (max-width: 1024px) {
+	.onexla-passure__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.onexla-passure__banner { flex-direction: column; align-items: flex-start; padding: 28px 26px; }
+}
+@media (max-width: 575px) {
+	.onexla-passure__grid { grid-template-columns: 1fr; }
 }

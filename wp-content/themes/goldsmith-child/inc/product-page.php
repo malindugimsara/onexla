@@ -163,10 +163,68 @@ add_action( 'woocommerce_before_single_product', function (): void {
 } );
 
 /* ---------------------------------------------------------------------------------------------
- * Under the page: only Reviews and Q & A
+ * Under the page: remove default Reviews form & replace with ONEXLA Enterprise Assurance block
  * ------------------------------------------------------------------------------------------- */
 
 add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
-	unset( $tabs['description'], $tabs['additional_information'] );
+	unset( $tabs['description'], $tabs['additional_information'], $tabs['reviews'] );
 	return $tabs;
 }, 98 );
+
+/** Disable native WooCommerce product review comments/form across single product pages. */
+add_filter( 'comments_open', function ( bool $open, int $post_id ): bool {
+	return 'product' === get_post_type( $post_id ) ? false : $open;
+}, 99, 2 );
+
+/** Render ONEXLA Enterprise Assurance, Warranty & Direct Specialist CTA block. */
+function onexla_product_assurance_html( WC_Product $product ): string {
+	$name     = wp_strip_all_tags( $product->get_name() );
+	$demo_url = add_query_arg( 'product', rawurlencode( $name ), home_url( '/contact/' ) ) . '#demo';
+
+	$check_svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+	$shield_svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+	$card_svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>';
+	$headset_svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';
+
+	return '<section class="onexla-passure" aria-label="ONEXLA Enterprise Assurance">'
+		. '<div class="onexla-passure__banner">'
+		. '<div class="onexla-passure__copy">'
+		. '<span class="onexla-hero__badge">ONEXLA Solutions Desk</span>'
+		. '<h3 class="onexla-passure__title">Need Setup Advice, Bulk Pricing or a Live Demo?</h3>'
+		. '<p class="onexla-passure__sub">Speak directly with our Sri Lankan POS &amp; HETXA ERP specialists about <strong>' . esc_html( $name ) . '</strong> — multi-branch rollout options, live stock confirmation, and on-site installation.</p>'
+		. '</div>'
+		. '<div class="onexla-passure__actions">'
+		. '<a class="onexla-hero__btn onexla-hero__btn--primary" href="' . esc_url( $demo_url ) . '">Book Free Demo / Quote &rarr;</a>'
+		. '</div>'
+		. '</div>'
+		. '<div class="onexla-passure__grid">'
+		. '<div class="onexla-passure__card"><span class="onexla-passure__icon">' . $check_svg . '</span><h4>Free Setup &amp; Training</h4><p>Pre-configured POS hardware, HETXA ERP onboarding, and hands-on cashier training across Sri Lanka.</p></div>'
+		. '<div class="onexla-passure__card"><span class="onexla-passure__icon">' . $shield_svg . '</span><h4>Certified Warranty</h4><p>1-year warranty on all brand-new POS gear &amp; 6-month warranty on certified refurbished units.</p></div>'
+		. '<div class="onexla-passure__card"><span class="onexla-passure__icon">' . $card_svg . '</span><h4>3&times; Flexible Instalments</h4><p>Split into 3 monthly instalments via Mintpay &amp; Koko, or pay with Visa, Mastercard &amp; PayHere.</p></div>'
+		. '<div class="onexla-passure__card"><span class="onexla-passure__icon">' . $headset_svg . '</span><h4>Local Piliyandala Support</h4><p>Walk-in showroom &amp; service desk at 140/1 Moratuwa Rd, Piliyandala · Hotline 0112 617 664.</p></div>'
+		. '</div>'
+		. '</section>';
+}
+
+/**
+ * Render ONEXLA Enterprise Assurance once per single product page (replaces Reviews tab & comments form).
+ */
+function onexla_render_product_assurance_once(): void {
+	static $rendered = false;
+	if ( $rendered ) {
+		return;
+	}
+	global $product;
+	if ( $product instanceof WC_Product ) {
+		$rendered = true;
+		echo onexla_product_assurance_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
+	}
+}
+add_action( 'woocommerce_after_single_product_summary', 'onexla_render_product_assurance_once', 12 );
+
+/**
+ * Replaces Goldsmith's pluggable goldsmith_wc_move_product_reviews() output (which rendered comments_template()).
+ */
+function goldsmith_wc_move_product_reviews(): void {
+	onexla_render_product_assurance_once();
+}
